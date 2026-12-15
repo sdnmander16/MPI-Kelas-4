@@ -1,0 +1,3842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Pembelajaran Interaktif IPAS Kelas IV - UPT SD NEGERI MANDER 1</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Nunito for high legibility and friendly school UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & BATIK SHADOW MOTIF THEME SYSTEM
+       ========================================================================= */
+    :root {
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Nunito', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Harmonious Nusantara Teal, Jade & Warm Terracotta/Amber Palette */
+      --bg-base: #f2f8f7;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #e6f2f0;
+      --sidebar-bg: #0f4c5c;
+      --sidebar-bg-deep: #093540;
+      --sidebar-text: #f4fbfa;
+      --sidebar-muted: #b8dce0;
+      --topbar-bg: #135d66;
+      --topbar-text: #ffffff;
+
+      --primary: #0d7377;
+      --primary-hover: #09575a;
+      --primary-soft: #dff2f0;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: #fef3c7;
+      --secondary: #2563eb;
+      --secondary-soft: #dbeafe;
+
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+
+      --text-main: #102a30;
+      --text-muted: #476268;
+      --border-color: #cde0e3;
+      --shadow-sm: 0 2px 8px rgba(9, 53, 64, 0.06);
+      --shadow-md: 0 8px 24px rgba(9, 53, 64, 0.09);
+      --shadow-lg: 0 16px 40px rgba(9, 53, 64, 0.14);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      --font-scale: 1;
+    }
+
+    body.high-contrast {
+      --bg-base: #ffffff;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --sidebar-bg: #06252c;
+      --topbar-bg: #08333d;
+      --text-main: #000000;
+      --text-muted: #1e293b;
+      --border-color: #0f172a;
+      --primary: #064e52;
+      --primary-soft: #ccfbf1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      /* Subtle Batik Parang & Kawung Shadow Pattern on Base Canvas */
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(13, 115, 119, 0.055) 0 14px, transparent 15px),
+        radial-gradient(circle at 80% 20%, rgba(217, 119, 6, 0.05) 0 14px, transparent 15px),
+        radial-gradient(circle at 50% 50%, rgba(13, 115, 119, 0.04) 0 26px, transparent 27px),
+        repeating-linear-gradient(
+          45deg,
+          rgba(15, 76, 92, 0.03) 0px,
+          rgba(15, 76, 92, 0.03) 2px,
+          transparent 2px,
+          transparent 18px
+        );
+      background-size: 80px 80px, 80px 80px, 80px 80px, 36px 36px;
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-top: 0;
+    }
+
+    /* =========================================================================
+       2. BATIK SHADOW ACCENTS ON TOPBAR & SIDEBAR
+       ========================================================================= */
+    .batik-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(105deg, var(--topbar-bg) 0%, var(--primary) 60%, #157a6e 100%);
+      color: var(--topbar-text);
+      box-shadow: var(--shadow-md);
+      border-bottom: 3px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .batik-topbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2'%3E%3Ccircle cx='24' cy='24' r='12'/%3E%3Ccircle cx='72' cy='24' r='12'/%3E%3Ccircle cx='24' cy='72' r='12'/%3E%3Ccircle cx='72' cy='72' r='12'/%3E%3Ccircle cx='48' cy='48' r='14' stroke='%23fde68a'/%3E%3Cpath d='M0 48 Q24 24 48 48 T96 48'/%3E%3Cpath d='M0 96 Q24 72 48 96 T96 96'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
+    }
+
+    .topbar-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      min-height: 64px;
+    }
+
+    .batik-sidebar {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      bottom: 0;
+      width: 300px;
+      background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-bg-deep) 100%);
+      color: var(--sidebar-text);
+      border-right: 2px solid rgba(251, 191, 36, 0.28);
+      overflow-y: auto;
+      z-index: 35;
+      transition: transform 0.28s ease;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Batik Kawung & Parang Shadow Layer inside Sidebar */
+    .batik-sidebar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e0f2fe' stroke-width='1.3'%3E%3Cellipse cx='30' cy='30' rx='16' ry='10' transform='rotate(-35 30 30)'/%3E%3Cellipse cx='90' cy='30' rx='16' ry='10' transform='rotate(35 90 30)'/%3E%3Cellipse cx='30' cy='90' rx='16' ry='10' transform='rotate(35 30 90)'/%3E%3Cellipse cx='90' cy='90' rx='16' ry='10' transform='rotate(-35 90 90)'/%3E%3Ccircle cx='60' cy='60' r='16' stroke='%23fcd34d'/%3E%3Cpath d='M0 24 L120 144 M-24 48 L96 168 M24 0 L144 120' stroke-width='0.9'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+
+    .sidebar-content {
+      position: relative;
+      z-index: 1;
+      padding: 16px 14px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .main-shell {
+      margin-left: 300px;
+      padding: 20px 22px 48px;
+      max-width: calc(100vw - 300px);
+      transition: margin-left 0.28s ease;
+    }
+
+    @media (max-width: 1023px) {
+      .batik-sidebar {
+        transform: translateX(-100%);
+      }
+      .batik-sidebar.open {
+        transform: translateX(0);
+      }
+      .main-shell {
+        margin-left: 0;
+        max-width: 100vw;
+        padding: 16px 14px 44px;
+      }
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 64px 0 0 0;
+      background: rgba(9, 53, 64, 0.55);
+      z-index: 30;
+    }
+
+    .sidebar-backdrop.active {
+      display: block;
+    }
+
+    /* =========================================================================
+       3. CARDS, BUTTONS, BADGES & PROGRESS BAR
+       ========================================================================= */
+    .card {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-soft {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .identity-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      backdrop-filter: blur(4px);
+    }
+
+    .identity-item {
+      margin-bottom: 8px;
+    }
+    .identity-item:last-child {
+      margin-bottom: 0;
+    }
+    .identity-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sidebar-muted);
+      font-weight: 700;
+      display: block;
+    }
+    .identity-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--sidebar-text);
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+      min-height: 44px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(2px);
+    }
+
+    .nav-btn.active {
+      background: #fef3c7;
+      color: #093540;
+      border-color: #f59e0b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .nav-btn.active .nav-num {
+      background: #0f4c5c;
+      color: #fef3c7;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+      min-height: 44px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-elevated);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-soft);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #991b1b;
+    }
+
+    .btn-topbar {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      min-height: 36px;
+      font-size: 0.82rem;
+    }
+    .btn-topbar:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+    .badge-teal {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #99d5d2;
+    }
+    .badge-amber {
+      background: var(--accent-soft);
+      color: var(--warning);
+      border-color: #fcd34d;
+    }
+    .badge-green {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+    .badge-red {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .badge-blue {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: #93c5fd;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #dcebec;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, #16a34a 100%);
+      border-radius: var(--radius-full);
+      transition: width 0.35s ease;
+    }
+
+    /* Gentle breathing animation (calm, non-blinking, accessible) */
+    @keyframes gentleBreath {
+      0%, 100% { transform: scale(0.97); }
+      50% { transform: scale(1.03); }
+    }
+
+    .breath-anim {
+      animation: gentleBreath 4.5s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .breath-anim { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* =========================================================================
+       4. LAYOUT UTILITIES, TABS, TABLES & MODAL
+       ========================================================================= */
+    .view-section {
+      display: none;
+      animation: fadeInTab 0.25s ease;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      min-height: 44px;
+    }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: 3px solid rgba(13, 115, 119, 0.25);
+      border-color: var(--primary);
+    }
+
+    .textarea-control {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-elevated);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.data-table th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 13px;
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: #f8fbfb;
+    }
+
+    /* Modal Dialog */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 53, 64, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--primary);
+    }
+
+    /* Toast / Feedback Banner */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      max-width: 420px;
+      background: #093540;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      border-left: 5px solid #fbbf24;
+      z-index: 70;
+      display: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .toast-banner.show {
+      display: block;
+      animation: fadeInTab 0.2s ease;
+    }
+
+    /* Interactive Option Cards in Quiz & Activities */
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      min-height: 48px;
+      transition: all 0.16s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-card.selected-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .option-card.selected-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .option-card.reveal-correct {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .subtab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  
+    .organ-hotspot { transition: filter 0.2s ease, transform 0.2s ease; transform-box: fill-box; transform-origin: center; }
+    .organ-hotspot:hover, .organ-hotspot:focus { filter: brightness(1.08) drop-shadow(0 0 4px rgba(9,53,64,0.35)); transform: scale(1.03); outline: none; }
+    .organ-hotspot:focus-visible { filter: drop-shadow(0 0 6px #0d7377); }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       TOP NAVIGATION BAR WITH BATIK SHADOW PATTERN & ACCESSIBILITY CONTROLS
+       ======================================================================= -->
+  <header class="batik-topbar" role="banner">
+    <div class="topbar-inner">
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <button
+          id="menuToggleBtn"
+          type="button"
+          class="btn btn-topbar"
+          aria-label="Buka atau tutup menu navigasi"
+          style="display:none;"
+        >
+          <span aria-hidden="true">☰</span>
+          <span>Menu</span>
+        </button>
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <!-- SVG Emblem -->
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="flex-shrink:0;">
+            <circle cx="18" cy="18" r="17" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+            <path d="M18 8V18M18 18L11 22C9 23.2 9 27 11.5 28C14 29 17 26.5 18 23M18 18L25 22C27 23.2 27 27 24.5 28C22 29 19 26.5 18 23" stroke="#0f4c5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div style="min-width:0;">
+            <div style="font-family:var(--font-display); font-weight:800; font-size:1rem; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              Media Interaktif IPAS • Kelas IV
+            </div>
+            <div style="font-size:0.78rem; color:#fde68a; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              UPT SD NEGERI MANDER 1 — Sistem Pernapasan Manusia
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inclusive Accessibility Quick Controls -->
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <button type="button" id="fontDecBtn" class="btn btn-topbar" title="Perkecil ukuran huruf" aria-label="Perkecil ukuran huruf">A-</button>
+        <button type="button" id="fontIncBtn" class="btn btn-topbar" title="Perbesar ukuran huruf" aria-label="Perbesar ukuran huruf">A+</button>
+        <button type="button" id="contrastBtn" class="btn btn-topbar" title="Mode kontras tinggi" aria-pressed="false">Kontras</button>
+        <button type="button" id="openTujuanModalTop" class="btn btn-topbar" style="background:#f59e0b; color:#093540; border-color:#fde68a; font-weight:800;">
+          🎯 Tujuan
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <style>
+    @media (max-width: 1023px) {
+      #menuToggleBtn { display: inline-flex !important; }
+    }
+  </style>
+
+  <!-- Backdrop for mobile drawer -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- =======================================================================
+       LEFT SIDEBAR: STATIC LEARNING IDENTITY + 9 MAIN NAVIGATION MENUS
+       ======================================================================= -->
+  <aside id="mainSidebar" class="batik-sidebar" aria-label="Informasi Pembelajaran dan Menu Navigasi">
+    <div class="sidebar-content">
+      <!-- Static Teaching Data Card -->
+      <section class="identity-box" aria-label="Identitas Pembelajaran">
+        <div style="font-family:var(--font-display); font-size:0.85rem; font-weight:800; color:#fde68a; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+          <span aria-hidden="true">🏫</span>
+          <span>IDENTITAS PEMBELAJARAN</span>
+        </div>
+        <div class="identity-item">
+          <span class="identity-label">Nama Sekolah</span>
+          <span class="identity-value" id="metaSchool">UPT SD NEGERI MANDER 1</span>
+        </div>
+        <div class="identity-item">
+          <span class="identity-label">Nama Guru</span>
+          <span class="identity-value" id="metaTeacher">Sani Santosa, S.Pd.</span>
+        </div>
+        <div class="identity-item">
+          <span class="identity-label">Mata Pelajaran & Kelas</span>
+          <span class="identity-value" id="metaSubject">IPAS • Kelas IV (Empat)</span>
+        </div>
+        <div class="identity-item">
+          <span class="identity-label">Topik / Materi Utama</span>
+          <span class="identity-value" style="font-size:0.84rem; line-height:1.35; display:block; margin-top:2px;">
+            Mengidentifikasi organ pernapasan manusia &amp; menjelaskan fungsi organ pernapasan manusia
+          </span>
+        </div>
+      </section>
+
+      <!-- Active Student Session Pill -->
+      <div id="activeStudentPill" class="identity-box" style="background:rgba(254, 243, 199, 0.14); border-color:rgba(253, 230, 138, 0.45);">
+        <span class="identity-label" style="color:#fde68a;">Peserta Aktif</span>
+        <span class="identity-value" id="sidebarStudentName" style="font-size:0.88rem;">Belum diisi (Isi di Menu Latihan)</span>
+      </div>
+
+      <!-- 9 Navigation Menu Buttons -->
+      <nav aria-label="Menu Utama Pembelajaran" style="display:flex; flex-direction:column; gap:6px;">
+        <div style="font-size:0.74rem; font-weight:800; letter-spacing:0.06em; color:var(--sidebar-muted); padding:0 4px;">
+          MENU PEMBELAJARAN
+        </div>
+        <button type="button" class="nav-btn active" data-tab="pembukaan">
+          <span class="nav-num">1</span>
+          <span>Pembukaan</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="tujuan">
+          <span class="nav-num">2</span>
+          <span>Tujuan Pembelajaran</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="materi">
+          <span class="nav-num">3</span>
+          <span>Materi Pelajaran</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="eksplorasi">
+          <span class="nav-num">4</span>
+          <span>Eksplorasi &amp; LKPD</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="video">
+          <span class="nav-num">5</span>
+          <span>Video Pembelajaran</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="interaksi">
+          <span class="nav-num">6</span>
+          <span>Interaksi Pembelajaran</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="latihan">
+          <span class="nav-num">7</span>
+          <span>Latihan (10 Soal)</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="rekap">
+          <span class="nav-num">8</span>
+          <span>Rekap Nilai &amp; Guru</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="refleksi">
+          <span class="nav-num">9</span>
+          <span>Refleksi Belajar</span>
+        </button>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       MAIN CONTENT AREA
+       ======================================================================= -->
+  <main id="mainContent" class="main-shell" role="main">
+    <!-- Top Learning Journey Progress Bar -->
+    <div class="card" style="padding:14px 18px; margin-bottom:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="badge badge-teal">🌱 Pembelajaran Mendalam</span>
+          <strong style="font-size:0.92rem;">Kemajuan Jelajah Menu: <span id="journeyPercentText">11%</span></strong>
+        </div>
+        <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;" id="journeyVisitedText">1 dari 9 menu dikunjungi</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="11" id="journeyProgressBar">
+        <div class="progress-fill" id="journeyProgressFill" style="width:11%;"></div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MENU 1: PEMBUKAAN
+         ===================================================================== -->
+    <section id="view-pembukaan" class="view-section active" aria-labelledby="title-pembukaan">
+      <div class="card" style="background:linear-gradient(135deg, #ffffff 0%, #e9f6f4 100%);">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span class="badge badge-amber" style="margin-bottom:10px;">✨ Selamat Datang di Kelas IV IPAS</span>
+            <h1 id="title-pembukaan" style="font-size:clamp(1.5rem, 2.8vw, 2.15rem); color:#093540;">
+              Tarik Napas Segar, Yuk Kenali Mesin Kehidupan di Tubuh Kita!
+            </h1>
+            <p style="font-size:1.05rem; color:var(--text-main); margin:12px 0 16px;">
+              Halo anak-anak hebat <strong>UPT SD NEGERI MANDER 1</strong>! Setiap detik kita menghirup udara segar dan mengembuskannya kembali. Tahukah kamu ke mana udara itu pergi dan organ apa saja yang bekerja keras membantu kita bernapas?
+            </p>
+            <div class="card-soft" style="margin-bottom:16px; border-left:4px solid var(--primary);">
+              <strong style="color:var(--primary); display:block; margin-bottom:4px;">💡 Pesan Motivasi untukmu:</strong>
+              <em>"Setiap napas membawa energi baru untuk berpikir, bermain, dan belajar. Tidak perlu terburu-buru—langkah kecil hari ini akan membuat pemahamanmu tumbuh kuat!"</em>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn btn-primary" onclick="switchTab('tujuan')">
+                <span>🎯 Lihat Tujuan Belajar</span>
+              </button>
+              <button type="button" class="btn btn-accent" onclick="switchTab('materi')">
+                <span>📖 Mulai Belajar Materi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Friendly Elementary SVG Illustration of Breathing & Lungs -->
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px;">
+            <svg viewBox="0 0 340 270" width="100%" style="max-width:340px; height:auto;" role="img" aria-label="Ilustrasi anak bernapas dengan udara segar dan paru-paru sehat">
+  <defs>
+    <linearGradient id="pbBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6faf7"/><stop offset="1" stop-color="#bfe7e1"/></linearGradient>
+    <radialGradient id="pbLung" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#ffe4e6"/><stop offset="0.5" stop-color="#fb7185"/><stop offset="1" stop-color="#9f1239"/></radialGradient>
+    <linearGradient id="pbTube" gradientUnits="userSpaceOnUse" x1="230" y1="0" x2="250" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="0.45" stop-color="#fde68a"/><stop offset="0.6" stop-color="#fff7ed"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <radialGradient id="pbSkin" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#ffedd5"/><stop offset="1" stop-color="#fb923c"/></radialGradient>
+    <linearGradient id="pbShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="pbAir" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dd3fc" stop-opacity="0.2"/><stop offset="1" stop-color="#0284c7"/></linearGradient>
+  </defs>
+  <rect x="10" y="10" width="320" height="250" rx="24" fill="url(#pbBg)" stroke="#99d5d2" stroke-width="2"/>
+  <circle cx="300" cy="44" r="22" fill="#fef3c7" opacity="0.9"/>
+  <path d="M22 44 C50 28 78 58 108 42 S150 34 172 46" fill="none" stroke="url(#pbAir)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M14 66 C30 56 42 74 58 64" fill="none" stroke="url(#pbAir)" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="96" cy="232" rx="58" ry="6" fill="#0f4c5c" opacity="0.15"/>
+  <path d="M50 230 C48 176 68 148 96 148 C124 148 144 176 142 230 Z" fill="url(#pbShirt)" stroke="#0b4f4a" stroke-width="1.2"/>
+  <path d="M82 150 Q96 168 110 150" fill="none" stroke="#ccfbf1" stroke-width="3"/>
+  <path d="M58 172 C44 192 44 210 50 226" fill="none" stroke="#0f766e" stroke-width="15" stroke-linecap="round"/>
+  <path d="M134 172 C148 192 148 210 142 226" fill="none" stroke="#0f766e" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="50" cy="229" r="8" fill="url(#pbSkin)"/>
+  <circle cx="142" cy="229" r="8" fill="url(#pbSkin)"/>
+  <rect x="86" y="124" width="20" height="28" rx="6" fill="url(#pbSkin)"/>
+  <ellipse cx="66" cy="102" rx="6" ry="8" fill="#fdba74"/>
+  <ellipse cx="126" cy="102" rx="6" ry="8" fill="#fdba74"/>
+  <circle cx="96" cy="100" r="31" fill="url(#pbSkin)" stroke="#c2410c" stroke-width="1.2" stroke-opacity="0.4"/>
+  <path d="M65 98 C60 62 130 58 127 98 C122 80 110 72 96 72 C82 72 70 82 65 98 Z" fill="#3b2314"/>
+  <circle cx="86" cy="104" r="3.2" fill="#1e293b"/>
+  <circle cx="106" cy="104" r="3.2" fill="#1e293b"/>
+  <circle cx="87" cy="103" r="1" fill="#ffffff"/>
+  <circle cx="107" cy="103" r="1" fill="#ffffff"/>
+  <ellipse cx="80" cy="114" rx="5" ry="3" fill="#fb7185" opacity="0.45"/>
+  <ellipse cx="112" cy="114" rx="5" ry="3" fill="#fb7185" opacity="0.45"/>
+  <path d="M88 118 Q96 126 104 118" fill="none" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M96 106 q-2 6 1 8" fill="none" stroke="#c2410c" stroke-width="1.2" opacity="0.5"/>
+  <circle cx="200" cy="60" r="14" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <text x="200" y="65" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#0369a1">O₂</text>
+  <circle cx="262" cy="58" r="16" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="262" y="62" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="9.5" fill="#334155">CO₂</text>
+  <g transform="translate(0,-16)">
+    <rect x="232" y="84" width="16" height="46" rx="6" fill="url(#pbTube)" stroke="#92400e" stroke-width="1"/>
+    <line x1="233" y1="94" x2="247" y2="94" stroke="#92400e" stroke-width="1" opacity="0.5"/>
+    <line x1="233" y1="104" x2="247" y2="104" stroke="#92400e" stroke-width="1" opacity="0.5"/>
+    <line x1="233" y1="114" x2="247" y2="114" stroke="#92400e" stroke-width="1" opacity="0.5"/>
+    <line x1="233" y1="124" x2="247" y2="124" stroke="#92400e" stroke-width="1" opacity="0.5"/>
+    <path d="M240 130 L214 150 M240 130 L266 150" stroke="#b45309" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M212 150 C192 146 170 160 166 190 C162 218 172 238 192 238 C210 238 216 222 216 202 L216 164 C216 156 214 150 212 150 Z" fill="url(#pbLung)" stroke="#9f1239" stroke-width="1.6"/>
+    <path d="M268 150 C288 146 310 160 314 190 C318 218 308 238 288 238 C270 238 264 222 264 202 L264 164 C264 156 266 150 268 150 Z" fill="url(#pbLung)" stroke="#9f1239" stroke-width="1.6"/>
+    <path d="M170 196 C182 192 196 196 212 190" fill="none" stroke="#9f1239" stroke-width="1.5" opacity="0.45"/>
+    <path d="M310 196 C298 192 284 196 268 190" fill="none" stroke="#9f1239" stroke-width="1.5" opacity="0.45"/>
+    <ellipse cx="182" cy="176" rx="5" ry="10" fill="#ffffff" opacity="0.35"/>
+    <ellipse cx="298" cy="176" rx="5" ry="10" fill="#ffffff" opacity="0.35"/>
+  </g>
+  <rect x="30" y="236" width="280" height="22" rx="11" fill="#ffffff" opacity="0.92"/>
+  <text x="170" y="251" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11.5" fill="#093540">Hirup Oksigen (O₂) • Lepas Karbon Dioksida (CO₂)</text>
+</svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Check-in: Feelings & Readiness -->
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card">
+          <h2 style="font-size:1.18rem; margin-bottom:6px;">1. Bagaimana perasaanmu hari ini?</h2>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:12px;">
+            Pilih salah satu kartu perasaan yang paling cocok dengan kondisimu sekarang.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" id="openingFeelingGroup">
+            <button type="button" class="btn btn-outline feeling-opt" data-feeling="Semangat & Ceria 😄">😄 Semangat &amp; Ceria</button>
+            <button type="button" class="btn btn-outline feeling-opt" data-feeling="Tenang & Siap 🙂">🙂 Tenang &amp; Siap</button>
+            <button type="button" class="btn btn-outline feeling-opt" data-feeling="Agak Mengantuk 🥱">🥱 Agak Mengantuk</button>
+            <button type="button" class="btn btn-outline feeling-opt" data-feeling="Butuh Semangat 💪">💪 Butuh Semangat</button>
+          </div>
+          <div id="openingFeelingReply" class="card-soft" style="margin-top:12px; display:none;"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.18rem; margin-bottom:6px;">2. Siap untuk belajar hari ini?</h2>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:12px;">
+            Jawab dengan jujur ya! Setiap langkah belajar akan dipandu bertahap.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;" id="openingReadyGroup">
+            <button type="button" class="btn btn-primary ready-opt" data-ready="yes">🚀 Ya, Aku Siap Belajar!</button>
+            <button type="button" class="btn btn-outline ready-opt" data-ready="step">🌱 Siap Pelan-Pelan Dulu</button>
+          </div>
+          <div id="openingReadyReply" class="card-soft" style="margin-top:12px; display:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MENU 2: TUJUAN PEMBELAJARAN
+         ===================================================================== -->
+    <section id="view-tujuan" class="view-section" aria-labelledby="title-tujuan">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <span class="badge badge-teal">🎯 Arah &amp; Makna Belajar</span>
+            <h1 id="title-tujuan" style="font-size:clamp(1.4rem, 2.5vw, 1.9rem); margin-top:6px;">
+              Tujuan Pembelajaran IPAS Kelas IV
+            </h1>
+          </div>
+          <button type="button" class="btn btn-accent" id="reopenTujuanPopupBtn">
+            📌 Buka Pop-Up Tujuan Pembelajaran
+          </button>
+        </div>
+
+        <p style="color:var(--text-muted); margin-bottom:16px;">
+          Pada pembelajaran kali ini, kita berfokus pada dua kemampuan utama berikut:
+        </p>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card-soft" style="border-top:4px solid var(--primary);">
+            <span class="badge badge-teal" style="margin-bottom:8px;">Tujuan 1 • Mengidentifikasi</span>
+            <h3 style="font-size:1.12rem; margin-bottom:8px;">Mengidentifikasi Organ Pernapasan Manusia</h3>
+            <p style="margin:0; font-size:0.96rem;">
+              Peserta didik mampu mengenali dan menunjukkan letak serta urutan organ-organ penyusun sistem pernapasan manusia (hidung, faring, laring, trakea, bronkus, bronkiolus, alveolus, dan diafragma).
+            </p>
+          </div>
+          <div class="card-soft" style="border-top:4px solid var(--accent);">
+            <span class="badge badge-amber" style="margin-bottom:8px;">Tujuan 2 • Menjelaskan Fungsi</span>
+            <h3 style="font-size:1.12rem; margin-bottom:8px;">Menjelaskan Fungsi Organ Pernapasan Manusia</h3>
+            <p style="margin:0; font-size:0.96rem;">
+              Peserta didik mampu menjelaskan peran setiap organ pernapasan, mulai dari menyaring kotoran udara, menghangatkan/melembapkan udara, mengalirkan udara ke paru-paru, hingga pertukaran oksigen dan karbon dioksida.
+            </p>
+          </div>
+        </div>
+
+        <!-- Everyday Benefits & Intrinsic Motivation -->
+        <h2 style="font-size:1.25rem; margin-bottom:10px;">🌟 Manfaat Mempelajari Materi Ini dalam Kehidupan Sehari-hari</h2>
+        <div class="grid-3">
+          <div class="card-soft">
+            <div style="font-size:1.6rem; margin-bottom:6px;" aria-hidden="true">🏃‍♂️</div>
+            <h3 style="font-size:1.02rem; margin-bottom:6px;">Berlari &amp; Olahraga Lebih Kuat</h3>
+            <p style="margin:0; font-size:0.92rem;">
+              Saat bermain bola atau lari pagi, tubuh butuh lebih banyak oksigen. Memahami cara kerja napas membantu kita mengatur napas agar tidak mudah lelah.
+            </p>
+          </div>
+          <div class="card-soft">
+            <div style="font-size:1.6rem; margin-bottom:6px;" aria-hidden="true">😷</div>
+            <h3 style="font-size:1.02rem; margin-bottom:6px;">Peduli Udara Bersih &amp; Masker</h3>
+            <p style="margin:0; font-size:0.92rem;">
+              Kita jadi sadar pentingnya memakai masker saat berdebu atau berasap serta menanam pohon agar udara di sekitar rumah dan sekolah tetap sehat.
+            </p>
+          </div>
+          <div class="card-soft">
+            <div style="font-size:1.6rem; margin-bottom:6px;" aria-hidden="true">🧠</div>
+            <h3 style="font-size:1.02rem; margin-bottom:6px;">Fokus Belajar &amp; Menjaga Diri</h3>
+            <p style="margin:0; font-size:0.92rem;">
+              Otak memerlukan oksigen untuk berpikir jernih. Mengetahui fungsi organ pernapasan membantu kita menjaga kesehatan diri dan keluarga.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MENU 3: MATERI PELAJARAN (5 INTERACTIVE CARDS/PAGES + SEARCH)
+         ===================================================================== -->
+    <section id="view-materi" class="view-section" aria-labelledby="title-materi">
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="badge badge-teal">📚 5 Halaman Kartu Materi</span>
+            <h1 id="title-materi" style="font-size:clamp(1.4rem, 2.5vw, 1.9rem); margin-top:6px;">
+              Materi Pelajaran: Organ Pernapasan Manusia &amp; Fungsinya
+            </h1>
+          </div>
+          <!-- Required Additional Material Search Link Button -->
+          <a
+            href="https://gemini.google.com/gem/1IoqtsvZyVxmrWKyGU3iy9kNiO_6jK6Xy?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-accent"
+          >
+            <span>🔎 Pencarian Materi Tambahan</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Local Keyword Search / Filter inside Materi -->
+        <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <label for="materiSearchInput" class="sr-only">Cari kata kunci pada materi</label>
+          <input
+            type="search"
+            id="materiSearchInput"
+            class="input-control"
+            style="flex:1; min-width:220px;"
+            placeholder="Cari organ atau fungsi di materi (misal: hidung, trakea, alveolus, diafragma)..."
+          />
+          <button type="button" id="materiSearchBtn" class="btn btn-primary">Cari Materi</button>
+          <button type="button" id="materiResetBtn" class="btn btn-outline">Tampilkan Semua</button>
+        </div>
+        <div id="materiSearchResultBox" style="margin-top:12px; display:none;"></div>
+      </div>
+
+      <!-- 5-Page Navigation Bar for Materi -->
+      <div class="card" style="padding:14px 18px; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <strong style="color:var(--primary);">Halaman Kartu Materi: <span id="materiPageIndicator">1 dari 5</span></strong>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline" id="prevMateriPageBtn" style="min-height:38px; padding:6px 14px;">← Sebelumnya</button>
+            <button type="button" class="btn btn-primary" id="nextMateriPageBtn" style="min-height:38px; padding:6px 14px;">Berikutnya →</button>
+          </div>
+        </div>
+        <div class="subtab-bar" id="materiPageTabs" style="margin-bottom:0;">
+          <button type="button" class="subtab-btn active" data-mpage="0">1. Pengantar Napas</button>
+          <button type="button" class="subtab-btn" data-mpage="1">2. Hidung, Faring &amp; Laring</button>
+          <button type="button" class="subtab-btn" data-mpage="2">3. Trakea, Bronkus &amp; Bronkiolus</button>
+          <button type="button" class="subtab-btn" data-mpage="3">4. Alveolus &amp; Diafragma</button>
+          <button type="button" class="subtab-btn" data-mpage="4">5. Kesehatan &amp; Ringkasan</button>
+        </div>
+      </div>
+
+      <!-- Container for the 5 Materi Cards -->
+      <div id="materiPagesContainer">
+        <!-- PAGE 1 -->
+        <article class="card materi-page" data-page="0">
+          <span class="badge badge-teal">Bagian 1 dari 5 • Pengantar</span>
+          <h2 style="font-size:1.35rem; margin-top:8px;">Apa Itu Bernapas dan Mengapa Tubuh Memerlukannya?</h2>
+          <div class="grid-2" style="align-items:center; margin-top:12px;">
+            <div>
+              <p>
+                <strong>Bernapas</strong> adalah proses menghirup udara yang kaya <strong>oksigen (O₂)</strong> ke dalam tubuh dan mengembuskan udara sisa yang mengandung <strong>karbon dioksida (CO₂)</strong> dan uap air.
+              </p>
+              <div class="card-soft" style="margin:12px 0;">
+                <strong style="color:var(--primary);">📌 Poin-Poin Penting:</strong>
+                <ul style="margin:8px 0 0; padding-left:20px;">
+                  <li>Sel-sel tubuh kita memerlukan oksigen untuk mengubah makanan menjadi energi.</li>
+                  <li>Karbon dioksida adalah zat sisa yang harus dikeluarkan agar tubuh tetap sehat.</li>
+                  <li>Proses bernapas berlangsung terus-menerus, baik saat kita bermain maupun saat tidur.</li>
+                </ul>
+              </div>
+              <div class="badge badge-amber">⭐ Fakta Penting: Rata-rata manusia bernapas sekitar 12–20 kali per menit saat santai!</div>
+            </div>
+            <div>
+              <!-- SVG Pathway Timeline Overview -->
+              <svg viewBox="0 0 320 240" width="100%" style="max-width:320px; margin:auto; display:block;" role="img" aria-label="Garis waktu perjalanan udara dari hidung hingga alveolus">
+  <defs>
+    <linearGradient id="tlTube" gradientUnits="userSpaceOnUse" x1="98" y1="0" x2="124" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="0.42" stop-color="#fde68a"/><stop offset="0.6" stop-color="#fff7ed"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <radialGradient id="tlGrape" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffe4e6"/><stop offset="0.6" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></radialGradient>
+  </defs>
+  <rect x="6" y="6" width="308" height="228" rx="18" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+  <path d="M112 44 L112 92" stroke="url(#tlTube)" stroke-width="22" stroke-linecap="round" fill="none"/>
+  <path d="M110 92 L110 140" stroke="url(#tlTube)" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M110 140 L84 178 M110 140 L136 178" stroke="url(#tlTube)" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <line x1="102" y1="100" x2="118" y2="100" stroke="#92400e" stroke-width="1" opacity="0.5"/>
+  <line x1="102" y1="110" x2="118" y2="110" stroke="#92400e" stroke-width="1" opacity="0.5"/>
+  <line x1="102" y1="120" x2="118" y2="120" stroke="#92400e" stroke-width="1" opacity="0.5"/>
+  <line x1="102" y1="130" x2="118" y2="130" stroke="#92400e" stroke-width="1" opacity="0.5"/>
+  <circle cx="84" cy="192" r="13" fill="url(#tlGrape)" stroke="#9f1239" stroke-width="1"/>
+  <circle cx="136" cy="192" r="13" fill="url(#tlGrape)" stroke="#9f1239" stroke-width="1"/>
+  <circle cx="76" cy="200" r="7" fill="url(#tlGrape)" stroke="#9f1239" stroke-width="0.8"/>
+  <circle cx="144" cy="200" r="7" fill="url(#tlGrape)" stroke="#9f1239" stroke-width="0.8"/>
+  <g stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3 3" fill="none">
+    <line x1="124" y1="58" x2="160" y2="58"/>
+    <line x1="121" y1="96" x2="160" y2="96"/>
+    <line x1="119" y1="126" x2="160" y2="126"/>
+    <line x1="128" y1="158" x2="160" y2="158"/>
+    <line x1="149" y1="192" x2="160" y2="192"/>
+  </g>
+  <circle cx="170" cy="58" r="10" fill="#0d7377"/><text x="170" y="62" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#fff">1</text>
+  <circle cx="170" cy="96" r="10" fill="#0284c7"/><text x="170" y="100" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#fff">2</text>
+  <circle cx="170" cy="126" r="10" fill="#0f766e"/><text x="170" y="130" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#fff">3</text>
+  <circle cx="170" cy="158" r="10" fill="#d97706"/><text x="170" y="162" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#fff">4</text>
+  <circle cx="170" cy="192" r="10" fill="#15803d"/><text x="170" y="196" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#fff">5</text>
+  <g font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#093540">
+    <text x="184" y="62">Hidung</text>
+    <text x="184" y="100">Faring &amp; Laring</text>
+    <text x="184" y="130">Trakea</text>
+    <text x="184" y="162">Bronkus &amp; Bronkiolus</text>
+    <text x="184" y="196">Alveolus (tukar gas)</text>
+  </g>
+</svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 2 -->
+        <article class="card materi-page" data-page="1" style="display:none;">
+          <span class="badge badge-teal">Bagian 2 dari 5 • Saluran Bagian Atas</span>
+          <h2 style="font-size:1.35rem; margin-top:8px;">Hidung, Faring, dan Laring</h2>
+          <div class="grid-3" style="margin-top:12px;">
+            <div class="card-soft">
+              <h3 style="font-size:1.08rem; color:var(--primary);">👃 Hidung</h3>
+              <p style="font-size:0.93rem;">
+                Pintu gerbang utama udara. Memiliki <strong>rambut hidung</strong> untuk menyaring debu/kotoran, <strong>selaput lendir</strong> untuk melembapkan udara, dan <strong>pembuluh darah</strong> untuk menghangatkan udara.
+              </p>
+            </div>
+            <div class="card-soft">
+              <h3 style="font-size:1.08rem; color:var(--primary);">咽 Faring (Tekak)</h3>
+              <p style="font-size:0.93rem;">
+                Persimpangan saluran udara dan makanan di belakang rongga hidung serta mulut. Faring mengarahkan udara menuju saluran napas.
+              </p>
+            </div>
+            <div class="card-soft">
+              <h3 style="font-size:1.08rem; color:var(--primary);">🗣️ Laring (Pangkal Tenggorokan)</h3>
+              <p style="font-size:0.93rem;">
+                Menghubungkan faring dengan trakea. Di laring terdapat <strong>katup epiglotis</strong> agar makanan tidak masuk ke saluran napas, serta <strong>pita suara</strong> untuk menghasilkan suara.
+              </p>
+            </div>
+          </div>
+          <div class="card-soft" style="margin-top:14px; background:#fefce8; border-color:#fde047;">
+            <strong>⭐ Fakta Penting:</strong> Bernapas melalui hidung jauh lebih baik daripada melalui mulut karena udara disaring, dihangatkan, dan dilembapkan terlebih dahulu sebelum masuk ke paru-paru.
+          </div>
+        </article>
+
+        <!-- PAGE 3 -->
+        <article class="card materi-page" data-page="2" style="display:none;">
+          <span class="badge badge-teal">Bagian 3 dari 5 • Percabangan Udara</span>
+          <h2 style="font-size:1.35rem; margin-top:8px;">Trakea, Bronkus, dan Bronkiolus</h2>
+          <div class="grid-2" style="align-items:center; margin-top:12px;">
+            <div>
+              <div class="card-soft" style="margin-bottom:10px;">
+                <h3 style="font-size:1.05rem; color:var(--primary);">🌬️ Trakea (Batang Tenggorokan)</h3>
+                <p style="margin:4px 0 0; font-size:0.93rem;">
+                  Berbentuk seperti pipa bercincin tulang rawan yang kuat agar salurannya tetap terbuka. Dilapisi <strong>silia</strong> (rambut getar) dan lendir untuk mendorong keluar debu/kuman.
+                </p>
+              </div>
+              <div class="card-soft" style="margin-bottom:10px;">
+                <h3 style="font-size:1.05rem; color:var(--primary);">🌿 Bronkus</h3>
+                <p style="margin:4px 0 0; font-size:0.93rem;">
+                  Cabang trakea yang menuju ke <strong>paru-paru kanan</strong> dan <strong>paru-paru kiri</strong>. Fungsinya menyalurkan udara dari trakea ke masing-masing paru-paru.
+                </p>
+              </div>
+              <div class="card-soft">
+                <h3 style="font-size:1.05rem; color:var(--primary);">🌱 Bronkiolus</h3>
+                <p style="margin:4px 0 0; font-size:0.93rem;">
+                  Cabang-cabang kecil dari bronkus yang menyebar di dalam paru-paru dan bermuara pada gelembung udara (alveolus). Bronkiolus tidak memiliki cincin tulang rawan.
+                </p>
+              </div>
+            </div>
+            <div>
+              <svg viewBox="0 0 300 230" width="100%" style="max-width:300px; margin:auto; display:block;" role="img" aria-label="Diagram trakea bercabang menjadi bronkus dan bronkiolus">
+  <defs>
+    <radialGradient id="brGrape" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffe4e6"/><stop offset="0.6" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></radialGradient>
+  </defs>
+  <rect x="8" y="8" width="284" height="214" rx="16" fill="#ecfeff" stroke="#a5f3fc" stroke-width="2"/>
+  <line x1="150" y1="14" x2="150" y2="92" stroke="#c28458" stroke-width="26" stroke-linecap="round"/>
+  <line x1="150" y1="14" x2="150" y2="92" stroke="#fbe3c6" stroke-width="11.7" stroke-linecap="round" opacity="0.85"/>
+  <line x1="137" y1="24" x2="163" y2="24" stroke="#92400e" stroke-width="1.3" opacity="0.45"/>
+  <line x1="137" y1="33" x2="163" y2="33" stroke="#92400e" stroke-width="1.3" opacity="0.45"/>
+  <line x1="137" y1="42" x2="163" y2="42" stroke="#92400e" stroke-width="1.3" opacity="0.45"/>
+  <line x1="137" y1="51" x2="163" y2="51" stroke="#92400e" stroke-width="1.3" opacity="0.45"/>
+  <line x1="137" y1="60" x2="163" y2="60" stroke="#92400e" stroke-width="1.3" opacity="0.45"/>
+  <line x1="137" y1="69" x2="163" y2="69" stroke="#92400e" stroke-width="1.3" opacity="0.45"/>
+  <line x1="137" y1="78" x2="163" y2="78" stroke="#92400e" stroke-width="1.3" opacity="0.45"/>
+  <line x1="150" y1="92" x2="208" y2="132" stroke="#c28458" stroke-width="16" stroke-linecap="round"/>
+  <line x1="150" y1="92" x2="208" y2="132" stroke="#fbe3c6" stroke-width="7.2" stroke-linecap="round" opacity="0.85"/>
+  <line x1="150" y1="92" x2="92" y2="132" stroke="#c28458" stroke-width="16" stroke-linecap="round"/>
+  <line x1="150" y1="92" x2="92" y2="132" stroke="#fbe3c6" stroke-width="7.2" stroke-linecap="round" opacity="0.85"/>
+  <line x1="208" y1="132" x2="238" y2="168" stroke="#c28458" stroke-width="10" stroke-linecap="round"/>
+  <line x1="208" y1="132" x2="238" y2="168" stroke="#fbe3c6" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <line x1="208" y1="132" x2="190" y2="172" stroke="#c28458" stroke-width="10" stroke-linecap="round"/>
+  <line x1="208" y1="132" x2="190" y2="172" stroke="#fbe3c6" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <line x1="92" y1="132" x2="62" y2="168" stroke="#c28458" stroke-width="10" stroke-linecap="round"/>
+  <line x1="92" y1="132" x2="62" y2="168" stroke="#fbe3c6" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <line x1="92" y1="132" x2="110" y2="172" stroke="#c28458" stroke-width="10" stroke-linecap="round"/>
+  <line x1="92" y1="132" x2="110" y2="172" stroke="#fbe3c6" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <line x1="238" y1="168" x2="256" y2="200" stroke="#c28458" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="238" y1="168" x2="226" y2="202" stroke="#c28458" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="190" y1="172" x2="178" y2="200" stroke="#c28458" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="190" y1="172" x2="204" y2="200" stroke="#c28458" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="62" y1="168" x2="44" y2="200" stroke="#c28458" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="62" y1="168" x2="74" y2="202" stroke="#c28458" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="110" y1="172" x2="100" y2="200" stroke="#c28458" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="110" y1="172" x2="122" y2="198" stroke="#c28458" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="256" cy="200" r="7" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.8"/>
+  <circle cx="249" cy="203" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="263" cy="203" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="226" cy="202" r="7" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.8"/>
+  <circle cx="219" cy="205" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="233" cy="205" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="178" cy="200" r="7" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.8"/>
+  <circle cx="171" cy="203" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="185" cy="203" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="204" cy="200" r="7" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.8"/>
+  <circle cx="197" cy="203" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="211" cy="203" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="44" cy="200" r="7" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.8"/>
+  <circle cx="37" cy="203" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="51" cy="203" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="74" cy="202" r="7" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.8"/>
+  <circle cx="67" cy="205" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="81" cy="205" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="100" cy="200" r="7" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.8"/>
+  <circle cx="93" cy="203" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="107" cy="203" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="122" cy="198" r="7" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.8"/>
+  <circle cx="115" cy="201" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <circle cx="129" cy="201" r="5" fill="url(#brGrape)" stroke="#9f1239" stroke-width="0.6"/>
+  <line x1="165" y1="46" x2="178" y2="46" stroke="#0f4c5c" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="182" y="50" font-family="Nunito, sans-serif" font-size="12" font-weight="800" fill="#0f4c5c">Trakea</text>
+  <text x="14" y="116" font-family="Nunito, sans-serif" font-size="12" font-weight="800" fill="#0f4c5c">Bronkus</text>
+  <text x="150" y="226" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11" font-weight="800" fill="#093540">Trakea → Bronkus → Bronkiolus → Alveolus</text>
+</svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 4 -->
+        <article class="card materi-page" data-page="3" style="display:none;">
+          <span class="badge badge-teal">Bagian 4 dari 5 • Pertukaran Gas &amp; Gerak Napas</span>
+          <h2 style="font-size:1.35rem; margin-top:8px;">Alveolus, Paru-Paru, dan Diafragma</h2>
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="card-soft">
+              <h3 style="font-size:1.1rem; color:var(--primary);">🫧 Alveolus (Gelembung Udara)</h3>
+              <p style="font-size:0.94rem;">
+                Terletak di ujung bronkiolus, berbentuk seperti kumpulan buah anggur kecil dan dikelilingi pembuluh kapiler darah. <strong>Fungsinya:</strong> tempat terjadinya <strong>pertukaran oksigen (O₂) masuk ke darah</strong> dan <strong>karbon dioksida (CO₂) keluar dari darah</strong> untuk diembuskan.
+              </p>
+            </div>
+            <div class="card-soft">
+              <h3 style="font-size:1.1rem; color:var(--primary);">💪 Diafragma &amp; Otot Antartulang Rusuk</h3>
+              <p style="font-size:0.94rem;">
+                <strong>Diafragma</strong> adalah sekat otot berbentuk kubah di bawah rongga dada. Saat menarik napas (inspirasi), diafragma berkontraksi dan mendatar sehingga rongga dada membesar dan udara masuk. Saat mengembuskan napas (ekspirasi), diafragma melengkung ke atas dan udara keluar.
+              </p>
+            </div>
+          </div>
+          <div class="card-soft" style="margin-top:14px; background:#eff6ff; border-color:#93c5fd;">
+            <strong>⭐ Fakta Penting:</strong> Paru-paru kanan memiliki 3 gelambir (lobus), sedangkan paru-paru kiri memiliki 2 gelambir karena berbagi ruang dengan jantung.
+          </div>
+        </article>
+
+        <!-- PAGE 5 -->
+        <article class="card materi-page" data-page="4" style="display:none;">
+          <span class="badge badge-green">Bagian 5 dari 5 • Kesehatan &amp; Ringkasan</span>
+          <h2 style="font-size:1.35rem; margin-top:8px;">Cara Menjaga Kesehatan Organ Pernapasan &amp; Ringkasan</h2>
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="card-soft">
+              <h3 style="font-size:1.08rem; color:var(--success);">✅ Kebiasaan Sehat Menjaga Pernapasan</h3>
+              <ul style="margin:8px 0 0; padding-left:20px; font-size:0.94rem;">
+                <li>Memakai masker saat berada di lingkungan berdebu atau berasap.</li>
+                <li>Menghindari asap rokok dan polusi udara.</li>
+                <li>Rajin berolahraga dan menjaga kebersihan rumah serta sekolah.</li>
+                <li>Menanam pohon agar udara di sekitar lebih segar dan kaya oksigen.</li>
+              </ul>
+            </div>
+            <div class="card-soft" style="background:#f0fdf4; border-color:#86efac;">
+              <h3 style="font-size:1.08rem; color:var(--primary);">📝 Ringkasan Inti Materi</h3>
+              <p style="margin:6px 0 0; font-size:0.94rem;">
+                Udara masuk melalui <strong>hidung</strong> (disaring, dihangatkan, dilembapkan) → <strong>faring</strong> → <strong>laring</strong> → <strong>trakea</strong> → <strong>bronkus</strong> → <strong>bronkiolus</strong> → <strong>alveolus</strong> (pertukaran O₂ dan CO₂). Gerakan napas dibantu oleh <strong>diafragma</strong> dan otot dada.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MENU 4: EKSPLORASI & LKPD
+         ===================================================================== -->
+    <section id="view-eksplorasi" class="view-section" aria-labelledby="title-eksplorasi">
+      <div class="card" style="margin-bottom:16px;">
+        <span class="badge badge-teal">🔬 Jelajah Pernapasan &amp; Lembar Kerja</span>
+        <h1 id="title-eksplorasi" style="font-size:clamp(1.4rem, 2.5vw, 1.9rem); margin-top:6px;">
+          Eksplorasi Sistem Pernapasan &amp; LKPD Interaktif
+        </h1>
+        <p style="color:var(--text-muted); margin-bottom:16px;">
+          Jelajahi model sistem pernapasan manusia pada tautan resmi di bawah ini, amati titik organ interaktif, lalu kerjakan LKPD!
+        </p>
+
+        <!-- Required BioDigital Links -->
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card-soft" style="border-left:4px solid var(--secondary);">
+            <h2 style="font-size:1.1rem; margin-bottom:6px;">🧍‍♂️ Sistem Pernapasan Pria</h2>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+              Buka tampilan model sistem pernapasan pria interaktif pada tab baru.
+            </p>
+            <a
+              href="https://human.biodigital.com/view?id=production/maleAdult/male_system_respiratory_20&lang=en&ref=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <span>Buka Sistem Pernapasan Pria</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="card-soft" style="border-left:4px solid var(--accent);">
+            <h2 style="font-size:1.1rem; margin-bottom:6px;">🧍‍♀️ Sistem Pernapasan Wanita</h2>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+              Buka tampilan model sistem pernapasan wanita interaktif pada tab baru.
+            </p>
+            <a
+              href="https://human.biodigital.com/view?id=production/femaleAdult/female_system_respiratory_20&lang=en&ref=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-accent"
+            >
+              <span>Buka Sistem Pernapasan Wanita</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D-Style Layered Organ Inspector -->
+        <div class="card-soft" style="margin-bottom:18px;">
+          <h2 style="font-size:1.15rem; margin-bottom:8px;">🧭 Penjelajah Organ Visual (Klik Organ untuk Melihat Detail)</h2>
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <svg viewBox="0 0 300 300" width="100%" style="max-width:300px; margin:auto; display:block;" role="img" aria-label="Diagram interaktif organ pernapasan">
+  <defs>
+    <linearGradient id="ogTorso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#dbe7ea"/></linearGradient>
+    <linearGradient id="ogHead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffedd5"/><stop offset="1" stop-color="#fdba74"/></linearGradient>
+    <linearGradient id="ogTr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="0.45" stop-color="#fde68a"/><stop offset="0.6" stop-color="#fff7ed"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <radialGradient id="ogLung" cx="0.38" cy="0.3" r="0.75"><stop offset="0" stop-color="#ffe4e6"/><stop offset="0.5" stop-color="#fb7185"/><stop offset="1" stop-color="#9f1239"/></radialGradient>
+    <radialGradient id="ogGrape" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffe4e6"/><stop offset="0.6" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></radialGradient>
+    <filter id="ogShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f4c5c" flood-opacity="0.25"/></filter>
+  </defs>
+  <rect x="10" y="10" width="280" height="280" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Tubuh & kepala -->
+  <path d="M62 168 Q52 190 50 250 L54 286 L246 286 L250 250 Q248 190 238 168 Q196 146 150 144 Q104 146 62 168 Z" fill="url(#ogTorso)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="134" y="104" width="32" height="44" rx="10" fill="url(#ogHead)" stroke="#c2410c" stroke-opacity="0.35"/>
+  <ellipse cx="150" cy="68" rx="42" ry="52" fill="url(#ogHead)" stroke="#c2410c" stroke-opacity="0.35" stroke-width="1.5"/>
+  <ellipse cx="150" cy="96" rx="14" ry="7" fill="#fca5a5" opacity="0.5"/>
+
+  <!-- 1. Hidung -->
+  <g class="organ-hotspot" data-organ="hidung" style="cursor:pointer;">
+    <path d="M138 56 Q150 44 162 56 Q160 74 152 86 Q150 92 148 86 Q140 74 138 56 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6" filter="url(#ogShadow)"/>
+    <path d="M146 58 Q150 52 154 58" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
+    <line x1="162" y1="58" x2="182" y2="54" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="184" y="58" font-family="Nunito, sans-serif" font-size="12" font-weight="800" fill="#0369a1" stroke="#ffffff" stroke-width="3" paint-order="stroke">1. Hidung</text>
+  </g>
+
+  <!-- 2. Trakea (laring + trakea) -->
+  <g class="organ-hotspot" data-organ="trakea" style="cursor:pointer;">
+    <rect x="139" y="98" width="22" height="14" rx="6" fill="#fbbf24" stroke="#92400e" stroke-width="1.5"/>
+    <rect x="141" y="112" width="18" height="44" rx="7" fill="url(#ogTr)" stroke="#92400e" stroke-width="1.5" filter="url(#ogShadow)"/>
+    <g stroke="#92400e" stroke-width="1.1" opacity="0.5">
+      <line x1="142" y1="120" x2="158" y2="120"/><line x1="142" y1="128" x2="158" y2="128"/>
+      <line x1="142" y1="136" x2="158" y2="136"/><line x1="142" y1="144" x2="158" y2="144"/>
+      <line x1="142" y1="152" x2="158" y2="152"/>
+    </g>
+    <line x1="160" y1="118" x2="16" y2="118" stroke="#92400e" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="14" y="122" font-family="Nunito, sans-serif" font-size="12" font-weight="800" fill="#92400e" stroke="#ffffff" stroke-width="3" paint-order="stroke">2. Trakea</text>
+  </g>
+
+  <!-- 3. Bronkus & paru-paru -->
+  <g class="organ-hotspot" data-organ="bronkus" style="cursor:pointer;">
+    <path d="M150 156 L124 176 M150 156 L176 176" stroke="#d97706" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M150 156 L124 176 M150 156 L176 176" stroke="#fde68a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <path d="M122 180 C102 176 84 190 82 220 C80 248 94 262 112 260 C126 258 130 244 130 228 L130 186 C130 182 126 180 122 180 Z" fill="url(#ogLung)" stroke="#9f1239" stroke-width="1.8" filter="url(#ogShadow)"/>
+    <path d="M178 180 C198 176 216 190 218 220 C220 248 206 262 188 260 C174 258 170 244 170 228 L170 186 C170 182 174 180 178 180 Z" fill="url(#ogLung)" stroke="#9f1239" stroke-width="1.8" filter="url(#ogShadow)"/>
+    <path d="M86 226 C100 222 116 226 126 220" fill="none" stroke="#9f1239" stroke-width="1.3" opacity="0.5"/>
+    <path d="M214 226 C200 222 184 226 174 220" fill="none" stroke="#9f1239" stroke-width="1.3" opacity="0.5"/>
+    <ellipse cx="96" cy="200" rx="5" ry="10" fill="#ffffff" opacity="0.3"/>
+    <line x1="218" y1="214" x2="228" y2="214" stroke="#881337" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="230" y="210" font-family="Nunito, sans-serif" font-size="12" font-weight="800" fill="#881337" stroke="#ffffff" stroke-width="3" paint-order="stroke">3. Bronkus</text>
+    <text x="230" y="226" font-family="Nunito, sans-serif" font-size="12" font-weight="800" fill="#881337" stroke="#ffffff" stroke-width="3" paint-order="stroke">&amp; Paru-paru</text>
+  </g>
+
+  <!-- 4. Alveolus (perbesaran) -->
+  <g class="organ-hotspot" data-organ="alveolus" style="cursor:pointer;">
+    <circle cx="236" cy="118" r="26" fill="#fff1f2" stroke="#be123c" stroke-width="1.5" filter="url(#ogShadow)"/>
+    <circle cx="228" cy="112" r="7" fill="url(#ogGrape)" stroke="#9f1239" stroke-width="0.8"/>
+    <circle cx="242" cy="110" r="7" fill="url(#ogGrape)" stroke="#9f1239" stroke-width="0.8"/>
+    <circle cx="236" cy="124" r="7" fill="url(#ogGrape)" stroke="#9f1239" stroke-width="0.8"/>
+    <circle cx="224" cy="124" r="5" fill="url(#ogGrape)" stroke="#9f1239" stroke-width="0.6"/>
+    <circle cx="247" cy="125" r="5" fill="url(#ogGrape)" stroke="#9f1239" stroke-width="0.6"/>
+    <line x1="210" y1="146" x2="222" y2="140" stroke="#be123c" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="236" y="158" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800" fill="#15803d" stroke="#ffffff" stroke-width="3" paint-order="stroke">4. Alveolus</text>
+  </g>
+
+  <!-- 5. Diafragma -->
+  <g class="organ-hotspot" data-organ="diafragma" style="cursor:pointer;">
+    <path d="M62 232 Q150 196 238 232" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M62 232 Q150 196 238 232" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round"/>
+    <line x1="64" y1="226" x2="30" y2="206" stroke="#15803d" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="10" y="202" font-family="Nunito, sans-serif" font-size="12" font-weight="800" fill="#15803d" stroke="#ffffff" stroke-width="3" paint-order="stroke">5. Diafragma</text>
+  </g>
+</svg>
+            </div>
+            <div id="organDetailPanel" class="card" style="background:#f8fafc;">
+              <span class="badge badge-blue" id="organDetailBadge">Organ Terpilih</span>
+              <h3 id="organDetailTitle" style="font-size:1.18rem; margin-top:8px;">Klik salah satu bagian pada gambar</h3>
+              <p id="organDetailDesc" style="margin:6px 0 0; font-size:0.95rem;">
+                Sentuh atau klik hidung, trakea, bronkus/paru-paru, alveolus, atau diafragma untuk membaca penjelasan singkat dan fungsinya.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LKPD Interaktif -->
+        <div class="card" style="border:2px solid var(--primary);">
+          <h2 style="font-size:1.22rem; margin-bottom:6px;">📝 Lembar Kerja Peserta Didik (LKPD)</h2>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:14px;">
+            Isilah catatan pengamatanmu setelah menjelajahi organ pernapasan. Jawaban tersimpan otomatis di perangkat ini.
+          </p>
+
+          <div style="margin-bottom:12px;">
+            <label for="lkpd1" style="font-weight:700; display:block; margin-bottom:4px;">
+              1. Sebutkan minimal 4 organ pernapasan manusia yang kamu temukan!
+            </label>
+            <textarea id="lkpd1" class="textarea-control" placeholder="Contoh: Hidung, trakea, bronkus, alveolus..."></textarea>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label for="lkpd2" style="font-weight:700; display:block; margin-bottom:4px;">
+              2. Menurutmu, apa fungsi utama alveolus dan diafragma?
+            </label>
+            <textarea id="lkpd2" class="textarea-control" placeholder="Tuliskan pemahamanmu dengan bahasa sendiri..."></textarea>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label for="lkpd3" style="font-weight:700; display:block; margin-bottom:4px;">
+              3. Apa satu kebiasaan baik yang akan kamu lakukan untuk menjaga kesehatan pernapasan?
+            </label>
+            <input type="text" id="lkpd3" class="input-control" placeholder="Contoh: Memakai masker saat berdebu dan berolahraga pagi." />
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" id="saveLkpdBtn" class="btn btn-primary">💾 Simpan LKPD</button>
+            <button type="button" id="copyLkpdBtn" class="btn btn-outline">📋 Salin Jawaban LKPD</button>
+          </div>
+          <div id="lkpdStatusMsg" style="margin-top:10px; font-weight:700; color:var(--success);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MENU 5: VIDEO PEMBELAJARAN
+         ===================================================================== -->
+    <section id="view-video" class="view-section" aria-labelledby="title-video">
+      <div class="card">
+        <span class="badge badge-amber">🎬 Media Audio-Visual</span>
+        <h1 id="title-video" style="font-size:clamp(1.4rem, 2.5vw, 1.9rem); margin-top:6px;">
+          Video Pembelajaran Organ Pernapasan Manusia
+        </h1>
+        <p style="color:var(--text-muted); margin-bottom:16px;">
+          Tekan tombol di bawah ini untuk memutar / membuka video pembelajaran resmi secara langsung.
+        </p>
+
+        <div class="card-soft" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; border-left:5px solid var(--accent);">
+          <div>
+            <h2 style="font-size:1.15rem; margin-bottom:4px;">▶️ Putar Video Pembelajaran IPAS (YouTube Shorts)</h2>
+            <p style="margin:0; font-size:0.92rem; color:var(--text-muted);">
+              Tautan langsung: https://youtube.com/shorts/QfWDjBFqVIs?si=NJL6lq-Wl4c8ZP4A
+            </p>
+          </div>
+          <a
+            href="https://youtube.com/shorts/QfWDjBFqVIs?si=NJL6lq-Wl4c8ZP4A"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-accent"
+            style="font-size:1rem; padding:12px 22px;"
+          >
+            <span>▶ Putar Video Sekarang</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Working Topic Keyword Filter for Learning Points -->
+        <h2 style="font-size:1.12rem; margin-bottom:8px;">🔍 Panduan Kata Kunci Topik Video &amp; Materi</h2>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <label for="videoKeywordInput" class="sr-only">Cari kata kunci topik</label>
+          <input
+            type="search"
+            id="videoKeywordInput"
+            class="input-control"
+            style="flex:1; min-width:220px;"
+            placeholder="Ketik kata kunci topik (misal: hidung, oksigen, alveolus, paru-paru)..."
+          />
+          <button type="button" id="videoFilterBtn" class="btn btn-primary">Filter Topik</button>
+          <button type="button" id="videoShowAllBtn" class="btn btn-outline">Semua Topik</button>
+        </div>
+
+        <div id="videoTopicList" class="grid-2">
+          <div class="card-soft vtopic-item" data-keywords="hidung menyaring debu udara hangat">
+            <strong>Hidung &amp; Penyaringan Udara</strong>
+            <p style="margin:4px 0 0; font-size:0.9rem;">Memperhatikan cara hidung menyaring debu dan menyesuaikan suhu udara.</p>
+          </div>
+          <div class="card-soft vtopic-item" data-keywords="trakea bronkus bronkiolus saluran napas">
+            <strong>Jalur Trakea, Bronkus &amp; Bronkiolus</strong>
+            <p style="margin:4px 0 0; font-size:0.9rem;">Mengikuti perjalanan udara masuk ke cabang-cabang paru-paru.</p>
+          </div>
+          <div class="card-soft vtopic-item" data-keywords="alveolus oksigen karbon dioksida pertukaran">
+            <strong>Pertukaran O₂ dan CO₂ di Alveolus</strong>
+            <p style="margin:4px 0 0; font-size:0.9rem;">Memahami pertukaran oksigen masuk ke darah dan karbon dioksida keluar.</p>
+          </div>
+          <div class="card-soft vtopic-item" data-keywords="diafragma paru-paru sehat olahraga masker">
+            <strong>Diafragma &amp; Menjaga Paru-Paru Sehat</strong>
+            <p style="margin:4px 0 0; font-size:0.9rem;">Mengaitkan gerak napas dengan kebiasaan hidup sehat sehari-hari.</p>
+          </div>
+        </div>
+        <div id="videoEmptyMsg" style="display:none; margin-top:10px; color:var(--danger); font-weight:700;">
+          Tidak ada topik yang cocok dengan kata kunci tersebut. Coba kata kunci lain seperti "hidung" atau "alveolus".
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MENU 6: INTERAKSI PEMBELAJARAN
+         ===================================================================== -->
+    <section id="view-interaksi" class="view-section" aria-labelledby="title-interaksi">
+      <div class="card">
+        <span class="badge badge-teal">🧩 Aktivitas Aktif &amp; Growth Mindset</span>
+        <h1 id="title-interaksi" style="font-size:clamp(1.4rem, 2.5vw, 1.9rem); margin-top:6px;">
+          Interaksi Pembelajaran: Susun, Cocokkan &amp; Lengkapi!
+        </h1>
+        <p style="color:var(--text-muted); margin-bottom:14px;">
+          Pilih aktivitas interaktif di bawah ini. Setiap usaha akan memberimu umpan balik positif untuk menumbuhkan pola pikir bertumbuh!
+        </p>
+
+        <div class="subtab-bar" id="interaksiSubtabs">
+          <button type="button" class="subtab-btn active" data-act="urutan">1. Urutan Jalur Udara</button>
+          <button type="button" class="subtab-btn" data-act="cocok">2. Mencocokkan Fungsi</button>
+          <button type="button" class="subtab-btn" data-act="rumpang">3. Melengkapi Kalimat</button>
+          <button type="button" class="subtab-btn" data-act="simulasi">4. Simulasi Napas</button>
+        </div>
+
+        <!-- Activity 1: Ordering Pathway -->
+        <div id="act-urutan" class="interaksi-panel card-soft">
+          <h2 style="font-size:1.15rem; margin-bottom:6px;">Susun Urutan Perjalanan Udara dari Awal ke Akhir</h2>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:12px;">
+            Klik tombol panah Naik/Turun untuk mengurutkan organ mulai dari <strong>paling awal (1)</strong> hingga <strong>tempat pertukaran gas (5)</strong>.
+          </p>
+          <ul id="orderList" style="list-style:none; padding:0; margin:0 0 14px; display:flex; flex-direction:column; gap:8px;"></ul>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="checkOrderBtn" class="btn btn-primary">Periksa Urutan</button>
+            <button type="button" id="resetOrderBtn" class="btn btn-outline">Acak Ulang</button>
+          </div>
+          <div id="orderFeedback" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Activity 2: Matching Organ to Function -->
+        <div id="act-cocok" class="interaksi-panel card-soft" style="display:none;">
+          <h2 style="font-size:1.15rem; margin-bottom:6px;">Cocokkan Organ Pernapasan dengan Fungsinya</h2>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:12px;">
+            Pilih pasangan fungsi yang tepat untuk setiap organ berikut.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card" style="padding:14px;">
+              <label for="matchHidung" style="font-weight:800; display:block; margin-bottom:6px;">👃 Hidung</label>
+              <select id="matchHidung" class="select-control">
+                <option value="">-- Pilih fungsi yang sesuai --</option>
+                <option value="saring">Menyaring kotoran, melembapkan, dan menghangatkan udara masuk</option>
+                <option value="tukar">Tempat pertukaran oksigen dan karbon dioksida</option>
+                <option value="sekat">Otot di bawah rongga dada yang membantu gerak bernapas</option>
+              </select>
+            </div>
+            <div class="card" style="padding:14px;">
+              <label for="matchAlveolus" style="font-weight:800; display:block; margin-bottom:6px;">🫧 Alveolus</label>
+              <select id="matchAlveolus" class="select-control">
+                <option value="">-- Pilih fungsi yang sesuai --</option>
+                <option value="saring">Menyaring kotoran, melembapkan, dan menghangatkan udara masuk</option>
+                <option value="tukar">Tempat pertukaran oksigen dan karbon dioksida</option>
+                <option value="sekat">Otot di bawah rongga dada yang membantu gerak bernapas</option>
+              </select>
+            </div>
+            <div class="card" style="padding:14px;">
+              <label for="matchDiafragma" style="font-weight:800; display:block; margin-bottom:6px;">💪 Diafragma</label>
+              <select id="matchDiafragma" class="select-control">
+                <option value="">-- Pilih fungsi yang sesuai --</option>
+                <option value="saring">Menyaring kotoran, melembapkan, dan menghangatkan udara masuk</option>
+                <option value="tukar">Tempat pertukaran oksigen dan karbon dioksida</option>
+                <option value="sekat">Otot di bawah rongga dada yang membantu gerak bernapas</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="button" id="checkMatchBtn" class="btn btn-primary">Cek Kecocokan</button>
+          </div>
+          <div id="matchFeedback" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Activity 3: Fill in the Blanks -->
+        <div id="act-rumpang" class="interaksi-panel card-soft" style="display:none;">
+          <h2 style="font-size:1.15rem; margin-bottom:6px;">Lengkapi Bagian Kalimat yang Kosong</h2>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:12px;">
+            Pilih kata kunci yang tepat untuk melengkapi kalimat berikut.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card" style="padding:14px;">
+              <p style="margin:0 0 8px; font-weight:700;">
+                1. Saluran napas berbentuk pipa bercincin tulang rawan setelah laring disebut ...
+              </p>
+              <select id="fill1" class="select-control">
+                <option value="">-- Pilih jawaban --</option>
+                <option value="trakea">Trakea (Batang Tenggorokan)</option>
+                <option value="alveolus">Alveolus</option>
+                <option value="diafragma">Diafragma</option>
+              </select>
+            </div>
+            <div class="card" style="padding:14px;">
+              <p style="margin:0 0 8px; font-weight:700;">
+                2. Saat kita menarik napas, udara yang banyak dihirup mengandung gas ...
+              </p>
+              <select id="fill2" class="select-control">
+                <option value="">-- Pilih jawaban --</option>
+                <option value="oksigen">Oksigen (O₂)</option>
+                <option value="karbon">Karbon dioksida (CO₂)</option>
+                <option value="asap">Asap kendaraan</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="button" id="checkFillBtn" class="btn btn-primary">Periksa Kalimat</button>
+          </div>
+          <div id="fillFeedback" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Activity 4: Breathing Simulation -->
+        <div id="act-simulasi" class="interaksi-panel card-soft" style="display:none;">
+          <h2 style="font-size:1.15rem; margin-bottom:6px;">Simulasi Tarik Napas &amp; Hembuskan Napas</h2>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:14px;">
+            Tekan tombol <strong>Tarik Napas (Inhalasi)</strong> atau <strong>Hembuskan Napas (Ekshalasi)</strong> untuk melihat perubahan rongga dada dan aliran gas.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <button type="button" id="inhaleBtn" class="btn btn-primary">🌬️ Tarik Napas (Masuk O₂)</button>
+            <button type="button" id="exhaleBtn" class="btn btn-accent">💨 Hembuskan Napas (Keluar CO₂)</button>
+          </div>
+          <div id="simStateBox" class="card" style="background:#f0fdf4; border-color:#86efac;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+              <div>
+                <span class="badge badge-green" id="simBadge">Kondisi Normal</span>
+                <h3 id="simTitle" style="font-size:1.12rem; margin-top:8px;">Siap Melakukan Simulasi Napas</h3>
+                <p id="simDesc" style="margin:4px 0 0; font-size:0.94rem;">
+                  Klik salah satu tombol di atas untuk mengamati kerja paru-paru dan diafragma.
+                </p>
+              </div>
+              <div style="text-align:center; min-width:120px;">
+                <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Volume Udara</div>
+                <div id="simVolumeMeter" style="font-family:var(--font-display); font-size:1.6rem; font-weight:800; color:var(--primary);">50%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MENU 7: LATIHAN (10 RANDOMIZED QUESTIONS, LOCKED ON ANSWER, TIMED, TAB-GUARD)
+         ===================================================================== -->
+    <section id="view-latihan" class="view-section" aria-labelledby="title-latihan">
+      <div class="card">
+        <span class="badge badge-amber">📝 Evaluasi Interaktif • 10 Soal Teracak</span>
+        <h1 id="title-latihan" style="font-size:clamp(1.4rem, 2.5vw, 1.9rem); margin-top:6px;">
+          Latihan Soal Organ Pernapasan Manusia
+        </h1>
+
+        <!-- Step 1: Mandatory Student Identity Form -->
+        <div id="quizIdentityStage" class="card-soft" style="margin-top:14px;">
+          <h2 style="font-size:1.18rem; margin-bottom:6px;">Isi Identitas Sebelum Memulai Latihan</h2>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:14px;">
+            Semua kolom identitas wajib diisi. Setiap soal memiliki batas waktu singkat dan akan otomatis lanjut jika waktu habis atau jika kamu berpindah tab.
+          </p>
+
+          <div class="grid-3">
+            <div>
+              <label for="studentNameInput" style="font-weight:700; display:block; margin-bottom:4px;">Nama Lengkap *</label>
+              <input type="text" id="studentNameInput" class="input-control" placeholder="Contoh: Raka Pratama" required />
+            </div>
+            <div>
+              <label for="studentClassInput" style="font-weight:700; display:block; margin-bottom:4px;">Kelas *</label>
+              <select id="studentClassInput" class="select-control" required>
+                <option value="">-- Pilih Kelas --</option>
+                <option value="IV A">IV A</option>
+                <option value="IV B">IV B</option>
+                <option value="IV (Empat)">IV (Empat)</option>
+              </select>
+            </div>
+            <div>
+              <label for="studentSchoolInput" style="font-weight:700; display:block; margin-bottom:4px;">Asal Sekolah *</label>
+              <input type="text" id="studentSchoolInput" class="input-control" value="UPT SD NEGERI MANDER 1" required />
+            </div>
+          </div>
+
+          <div id="identityErrorMsg" style="color:var(--danger); font-weight:700; margin-top:10px; display:none;"></div>
+
+          <div style="margin-top:16px;">
+            <button type="button" id="startQuizBtn" class="btn btn-primary" style="font-size:1rem; padding:12px 24px;">
+              🚀 MULAI LATIHAN
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Active Quiz Question Stage (1 Question Per Page) -->
+        <div id="quizActiveStage" style="display:none; margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <span class="badge badge-teal" id="qCounterBadge">Soal 1 dari 10</span>
+              <span class="badge badge-amber" id="qDiffBadge">Tingkat: Mudah</span>
+              <span class="badge badge-blue" id="qCompBadge">Kompetensi</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-weight:800; color:var(--danger);" id="qTimerText">⏱️ Sisa Waktu: 25 detik</span>
+            </div>
+          </div>
+
+          <div class="progress-track" style="margin-bottom:16px;">
+            <div class="progress-fill" id="quizProgressFill" style="width:10%;"></div>
+          </div>
+
+          <div class="card" style="background:#fbfdfd; border:2px solid var(--border-color);">
+            <div style="font-size:0.82rem; font-weight:800; color:var(--primary); margin-bottom:4px;" id="qTypeLabel">
+              Pilihan Ganda
+            </div>
+            <h2 id="qPromptText" style="font-size:1.18rem; margin-bottom:14px;">Pertanyaan muncul di sini</h2>
+
+            <div id="qOptionsContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+            <div id="qExplanationBox" style="margin-top:14px; display:none;"></div>
+          </div>
+
+          <!-- Navigation Buttons: Sebelumnya, Lanjut, Selesai -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;">
+            <button type="button" id="prevQuestionBtn" class="btn btn-outline">← Sebelumnya</button>
+            <div style="display:flex; gap:10px;">
+              <button type="button" id="nextQuestionBtn" class="btn btn-primary">Lanjut →</button>
+              <button type="button" id="finishQuizBtn" class="btn btn-accent" style="display:none;">✅ Selesai</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Quiz Summary & Growth Mindset Feedback -->
+        <div id="quizSummaryStage" style="display:none; margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MENU 8: REKAP NILAI & GURU ANALYTICS DASHBOARD
+         ===================================================================== -->
+    <section id="view-rekap" class="view-section" aria-labelledby="title-rekap">
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="badge badge-teal">📊 Rekapitulasi &amp; Analisis Guru</span>
+            <h1 id="title-rekap" style="font-size:clamp(1.4rem, 2.5vw, 1.9rem); margin-top:6px;">
+              Rekap Nilai &amp; Dashboard Pembelajaran
+            </h1>
+            <p style="color:var(--text-muted); margin:4px 0 0; font-size:0.9rem;">
+              Data tersimpan otomatis di penyimpanan lokal &amp; kanvas rekap bersama lintas perangkat. Semua angka dihitung langsung dari data aktual.
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="copyRekapBtn" class="btn btn-outline">📋 Salin Rekap Nilai</button>
+            <button type="button" id="openDeletePinModalBtn" class="btn btn-danger">🗑️ Hapus Rekap Nilai</button>
+          </div>
+        </div>
+
+        <!-- Shared Canvas Sheet / Cross-Device Sync Status -->
+        <div class="card-soft" style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="font-size:0.9rem;">
+            <strong>Kanvas Rekap Bersama (Lintas Perangkat):</strong>
+            <span id="sharedCanvasStatus" class="badge badge-green">Aktif &amp; Tersinkronisasi</span>
+          </div>
+          <button type="button" id="refreshRekapBtn" class="btn btn-outline" style="min-height:36px; padding:5px 12px; font-size:0.84rem;">
+            🔄 Segarkan Data
+          </button>
+        </div>
+
+        <!-- Main Student Score Recap Table -->
+        <h2 style="font-size:1.15rem; margin:18px 0 8px;">Tabel Rekapitulasi Nilai Siswa</h2>
+        <div class="table-wrap">
+          <table class="data-table" id="studentScoreTable">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Skor</th>
+                <th>Waktu Selesai</th>
+              </tr>
+            </thead>
+            <tbody id="studentScoreTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sub-sections for Master Classes, Question Analysis, Competency, All Classes, Individual, Follow-up -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="subtab-bar" id="guruAnalyticsTabs">
+          <button type="button" class="subtab-btn active" data-gtab="master-kelas">Rekap Master Semua Kelas</button>
+          <button type="button" class="subtab-btn" data-gtab="analisis-soal">Analisis Soal</button>
+          <button type="button" class="subtab-btn" data-gtab="analisis-kompetensi">Analisis Kompetensi</button>
+          <button type="button" class="subtab-btn" data-gtab="analisis-semua-kelas">Analisis Semua Kelas</button>
+          <button type="button" class="subtab-btn" data-gtab="analisis-individu">Analisis Individu</button>
+          <button type="button" class="subtab-btn" data-gtab="tindak-lanjut">Tindak Lanjut</button>
+        </div>
+
+        <!-- 1. REKAP MASTER SEMUA KELAS -->
+        <div id="gtab-master-kelas" class="guru-panel">
+          <h2 style="font-size:1.18rem; margin-bottom:10px;">Rekap Master Semua Kelas</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kelas</th>
+                  <th style="text-align:right;">Peserta</th>
+                  <th style="text-align:right;">Aktif</th>
+                  <th style="text-align:right;">Selesai</th>
+                  <th style="text-align:right;">Rata-rata</th>
+                  <th style="text-align:right;">Ketuntasan</th>
+                </tr>
+              </thead>
+              <tbody id="masterKelasTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. ANALISIS SOAL -->
+        <div id="gtab-analisis-soal" class="guru-panel" style="display:none;">
+          <h2 style="font-size:1.18rem; margin-bottom:10px;">Analisis Per Soal</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Soal</th>
+                  <th>Materi</th>
+                  <th>Kompetensi</th>
+                  <th style="text-align:right;">Benar</th>
+                  <th style="text-align:right;">Salah</th>
+                  <th style="text-align:right;">Tidak Dijawab</th>
+                  <th>Waktu</th>
+                </tr>
+              </thead>
+              <tbody id="analisisSoalTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. ANALISIS KOMPETENSI -->
+        <div id="gtab-analisis-kompetensi" class="guru-panel" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <h2 style="font-size:1.18rem; margin:0;">Analisis Penguasaan Kompetensi</h2>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label for="compClassFilter" style="font-weight:700;">Filter Kelas:</label>
+              <select id="compClassFilter" class="select-control" style="width:auto; min-width:160px;">
+                <option value="ALL">Semua kelas</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-soft">
+            <canvas id="competencyChartCanvas" style="width:100%; height:320px; display:block;"></canvas>
+          </div>
+        </div>
+
+        <!-- 4. ANALISIS SEMUA KELAS -->
+        <div id="gtab-analisis-semua-kelas" class="guru-panel" style="display:none;">
+          <h2 style="font-size:1.18rem; margin-bottom:10px;">Analisis Deskriptif Semua Kelas</h2>
+          <div id="allClassesDescriptiveBox" class="card-soft"></div>
+        </div>
+
+        <!-- 5. ANALISIS INDIVIDU -->
+        <div id="gtab-analisis-individu" class="guru-panel" style="display:none;">
+          <h2 style="font-size:1.18rem; margin-bottom:10px;">Analisis Individu Siswa</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <label for="searchStudentIndividual" class="sr-only">Cari nama siswa</label>
+            <input
+              type="search"
+              id="searchStudentIndividual"
+              class="input-control"
+              style="max-width:340px;"
+              placeholder="Ketik nama siswa untuk mencari..."
+            />
+            <button type="button" id="runIndividualSearchBtn" class="btn btn-primary">Cari Siswa</button>
+          </div>
+          <div id="individualAnalysisResult" class="card-soft"></div>
+        </div>
+
+        <!-- 6. TINDAK LANJUT -->
+        <div id="gtab-tindak-lanjut" class="guru-panel" style="display:none;">
+          <h2 style="font-size:1.18rem; margin-bottom:10px;">Rekomendasi Tindak Lanjut Pembelajaran</h2>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:14px;">
+            Dihitung berdasarkan data aktual (nilai, ketuntasan, serta pola penguasaan kompetensi/kesalahan), bukan satu nilai tunggal saja.
+          </p>
+          <div class="grid-3" id="tindakLanjutGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MENU 9: REFLEKSI BELAJAR
+         ===================================================================== -->
+    <section id="view-refleksi" class="view-section" aria-labelledby="title-refleksi">
+      <div class="card" style="margin-bottom:16px;">
+        <span class="badge badge-teal">🪞 Refleksi Diri &amp; Sikap</span>
+        <h1 id="title-refleksi" style="font-size:clamp(1.4rem, 2.5vw, 1.9rem); margin-top:6px;">
+          Refleksi Pembelajaran IPAS
+        </h1>
+        <p style="color:var(--text-muted); margin-bottom:14px;">
+          Ceritakan pengalaman belajarmu hari ini dengan jujur dan santai.
+        </p>
+
+        <!-- Student Identity Banner for Reflection (auto-uses quiz identity if already filled) -->
+        <div id="reflectionIdentityBanner" class="card-soft" style="margin-bottom:16px;"></div>
+
+        <!-- Feeling Emoticon Selector -->
+        <div style="margin-bottom:18px;">
+          <label style="font-weight:800; display:block; margin-bottom:8px;">Pilih perasaanmu setelah belajar hari ini:</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" id="reflectionEmotionGroup">
+            <button type="button" class="btn btn-outline emo-btn" data-emo="😊 Sangat Senang">😊 Sangat Senang</button>
+            <button type="button" class="btn btn-outline emo-btn" data-emo="🙂 Senang">🙂 Senang</button>
+            <button type="button" class="btn btn-outline emo-btn" data-emo="😐 Biasa Saja">😐 Biasa Saja</button>
+            <button type="button" class="btn btn-outline emo-btn" data-emo="😕 Masih Bingung">😕 Masih Bingung</button>
+            <button type="button" class="btn btn-outline emo-btn" data-emo="😢 Belum Paham">😢 Belum Paham</button>
+          </div>
+        </div>
+
+        <!-- 6 Reflection Questions -->
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label for="refQ1" style="font-weight:700; display:block; margin-bottom:4px;">1. Apa hal baru yang kamu pelajari hari ini?</label>
+            <textarea id="refQ1" class="textarea-control" placeholder="Tuliskan hal baru yang kamu temukan..."></textarea>
+          </div>
+          <div>
+            <label for="refQ2" style="font-weight:700; display:block; margin-bottom:4px;">2. Materi apa yang paling kamu pahami?</label>
+            <textarea id="refQ2" class="textarea-control" placeholder="Tuliskan bagian yang sudah jelas bagimu..."></textarea>
+          </div>
+          <div>
+            <label for="refQ3" style="font-weight:700; display:block; margin-bottom:4px;">3. Materi apa yang masih belum kamu pahami?</label>
+            <textarea id="refQ3" class="textarea-control" placeholder="Tuliskan jika ada bagian yang masih ingin ditanyakan..."></textarea>
+          </div>
+          <div>
+            <label for="refQ4" style="font-weight:700; display:block; margin-bottom:4px;">4. Apa kegiatan pembelajaran yang paling kamu sukai?</label>
+            <textarea id="refQ4" class="textarea-control" placeholder="Misal: materi kartu, eksplorasi, interaksi, atau latihan soal..."></textarea>
+          </div>
+          <div>
+            <label for="refQ5" style="font-weight:700; display:block; margin-bottom:4px;">5. Apa yang akan kamu lakukan setelah mempelajari materi ini?</label>
+            <textarea id="refQ5" class="textarea-control" placeholder="Tuliskan rencana aksi sehari-harimu..."></textarea>
+          </div>
+          <div>
+            <label for="refQ6" style="font-weight:700; display:block; margin-bottom:4px;">6. Nilai atau sikap baik apa yang dapat kamu teladani dari materi yang dipelajari?</label>
+            <textarea id="refQ6" class="textarea-control" placeholder="Misal: disiplin menjaga kesehatan, peduli lingkungan, tekun berusaha..."></textarea>
+          </div>
+        </div>
+
+        <div id="reflectionFormError" style="color:var(--danger); font-weight:700; margin-top:10px; display:none;"></div>
+
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" id="submitReflectionBtn" class="btn btn-primary">📨 Kirim Refleksi</button>
+        </div>
+
+        <div id="reflectionSuccessCard" class="card-soft" style="margin-top:14px; display:none; background:var(--success-bg); border-color:var(--success-border);"></div>
+      </div>
+
+      <!-- Rekap Refleksi Siswa -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2 style="font-size:1.22rem; margin:0;">📋 Rekap Refleksi Siswa</h2>
+          <button type="button" id="copyReflectionRecapBtn" class="btn btn-outline">📋 Salin Rekap Refleksi</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Asal Sekolah</th>
+                <th>Perasaan</th>
+                <th>Jawaban Refleksi</th>
+                <th>Waktu Pengisian</th>
+              </tr>
+            </thead>
+            <tbody id="reflectionRecapTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       POP-UP MODAL: TUJUAN PEMBELAJARAN ("SUDAH MEMAHAMI")
+       ======================================================================= -->
+  <div id="tujuanPopupModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTujuanTitle">
+    <div class="modal-box">
+      <span class="badge badge-amber">🎯 Pop-Up Tujuan Pembelajaran</span>
+      <h2 id="modalTujuanTitle" style="font-size:1.35rem; margin-top:8px;">
+        Mengidentifikasi &amp; Menjelaskan Fungsi Organ Pernapasan Manusia
+      </h2>
+      <p style="font-size:0.96rem;">
+        Hai anak hebat <strong>UPT SD NEGERI MANDER 1</strong>! Sebelum atau saat belajar, mari pahami tujuan kita:
+      </p>
+      <ul style="padding-left:20px; line-height:1.7;">
+        <li><strong>Mengidentifikasi</strong> organ pernapasan manusia (hidung, faring, laring, trakea, bronkus, bronkiolus, alveolus, dan diafragma).</li>
+        <li><strong>Menjelaskan fungsi</strong> setiap organ pernapasan dalam menyalurkan udara dan menukar oksigen dengan karbon dioksida.</li>
+        <li><strong>Menerapkan</strong> kebiasaan hidup sehat agar paru-paru dan saluran pernapasan tetap kuat setiap hari.</li>
+      </ul>
+      <div class="card-soft" style="margin:14px 0; background:#f0fdf4; border-color:#86efac;">
+        <strong>🌱 Motivasi Diri:</strong> Semakin kamu mengenal cara tubuhmu bernapas, semakin mudah kamu menjaga kesehatan saat bermain, belajar, dan beristirahat.
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button type="button" id="closeTujuanModalBtn" class="btn btn-primary">
+          ✅ Sudah Memahami
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       POP-UP MODAL: HAPUS REKAP NILAI DENGAN PIN "4321"
+       ======================================================================= -->
+  <div id="deletePinModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalPinTitle">
+    <div class="modal-box" style="max-width:440px;">
+      <span class="badge badge-red">🔐 Konfirmasi Keamanan Guru</span>
+      <h2 id="modalPinTitle" style="font-size:1.25rem; margin-top:8px;">Hapus Rekap Nilai</h2>
+      <p style="font-size:0.93rem; color:var(--text-muted);">
+        Masukkan <strong>PIN</strong> untuk menghapus seluruh data rekap nilai pada penyimpanan lokal perangkat ini.
+      </p>
+      <div style="margin-bottom:12px;">
+        <label for="deletePinInput" style="font-weight:700; display:block; margin-bottom:4px;">PIN Keamanan</label>
+        <input type="password" id="deletePinInput" class="input-control" placeholder="Masukkan PIN..." autocomplete="off" />
+      </div>
+      <div id="pinErrorWarning" style="color:var(--danger); font-weight:700; font-size:0.9rem; margin-bottom:10px; display:none;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" id="cancelDeletePinBtn" class="btn btn-outline">Batal</button>
+        <button type="button" id="confirmDeletePinBtn" class="btn btn-danger">Hapus Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- =======================================================================
+       APPLICATION JAVASCRIPT (PURE VANILLA JS, STATE, QUIZ, ANALYTICS)
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // 1. CONSTANTS & STORAGE KEYS
+      // -----------------------------------------------------------------------
+      const SCHOOL_NAME = 'UPT SD NEGERI MANDER 1';
+      const TEACHER_NAME = 'Sani Santosa, S.Pd.';
+      const SUBJECT_NAME = 'IPAS';
+      const CLASS_LABEL = 'IV (Empat)';
+      const DELETE_PIN = '4321';
+
+      const STORAGE_KEYS = {
+        SCORES: 'ipas_mander1_scores_v1',
+        SHARED_CANVAS: 'ipas_mander1_shared_canvas_v1',
+        REFLECTIONS: 'ipas_mander1_reflections_v1',
+        STUDENT_IDENTITY: 'ipas_mander1_student_identity_v1',
+        LKPD: 'ipas_mander1_lkpd_v1',
+        VISITED_TABS: 'ipas_mander1_visited_tabs_v1'
+      };
+
+      const COMPETENCIES = [
+        'Dekomposisi',
+        'Pola',
+        'Abstraksi',
+        'Algoritma',
+        'Organisasi Data',
+        'Klasifikasi Data',
+        'Analisis Data',
+        'Interpretasi Data'
+      ];
+
+      // 10 Diverse Questions covering Identification & Function of Respiratory Organs
+      const QUESTION_BANK = [
+        {
+          id: 'Q1',
+          type: 'Pilihan Ganda',
+          difficulty: 'Mudah',
+          timeLimit: 25,
+          materi: 'Fungsi Hidung',
+          competency: 'Abstraksi',
+          prompt: 'Bagian pada hidung yang berfungsi menyaring debu dan kotoran agar tidak masuk ke saluran pernapasan adalah ...',
+          options: [
+            'Rambut hidung dan lendir',
+            'Diafragma dan tulang rusuk',
+            'Alveolus dan kapiler darah',
+            'Bronkiolus dan pita suara'
+          ],
+          answer: 'Rambut hidung dan lendir',
+          explanation: 'Rambut hidung dan selaput lendir menyaring partikel debu serta kotoran dari udara yang kita hirup sebelum menuju tenggorokan.'
+        },
+        {
+          id: 'Q2',
+          type: 'Benar / Salah',
+          difficulty: 'Mudah',
+          timeLimit: 20,
+          materi: 'Gas Pernapasan',
+          competency: 'Klasifikasi Data',
+          prompt: 'Pernyataan: "Saat menarik napas, tubuh menghirup udara yang kaya oksigen (O₂)." Apakah pernyataan ini Benar atau Salah?',
+          options: ['Benar', 'Salah'],
+          answer: 'Benar',
+          explanation: 'Benar! Ketika menarik napas, kita menghirup oksigen (O₂) untuk membantu tubuh menghasilkan energi.'
+        },
+        {
+          id: 'Q3',
+          type: 'Pilihan Ganda',
+          difficulty: 'Mudah',
+          timeLimit: 25,
+          materi: 'Identifikasi Trakea',
+          competency: 'Dekomposisi',
+          prompt: 'Organ pernapasan berbentuk seperti pipa bercincin tulang rawan yang terletak setelah laring adalah ...',
+          options: ['Trakea', 'Alveolus', 'Hidung', 'Diafragma'],
+          answer: 'Trakea',
+          explanation: 'Trakea (batang tenggorokan) memiliki cincin tulang rawan agar saluran udara tetap terbuka dan mengalirkan udara ke bronkus.'
+        },
+        {
+          id: 'Q4',
+          type: 'Melengkapi Bagian Kosong',
+          difficulty: 'Sedang',
+          timeLimit: 30,
+          materi: 'Fungsi Alveolus',
+          competency: 'Interpretasi Data',
+          prompt: 'Lengkapi kalimat berikut: Tempat terjadinya pertukaran oksigen (O₂) dan karbon dioksida (CO₂) di dalam paru-paru terjadi pada ...',
+          options: ['Alveolus', 'Faring', 'Laring', 'Rongga mulut'],
+          answer: 'Alveolus',
+          explanation: 'Alveolus adalah gelembung-gelembung halus di ujung bronkiolus yang dikelilingi pembuluh darah kapiler untuk pertukaran gas O₂ dan CO₂.'
+        },
+        {
+          id: 'Q5',
+          type: 'Menjodohkan',
+          difficulty: 'Sedang',
+          timeLimit: 30,
+          materi: 'Bronkus & Bronkiolus',
+          competency: 'Pola',
+          prompt: 'Pasangan yang tepat antara organ dan perannya adalah ...',
+          options: [
+            'Bronkus → Cabang trakea menuju paru-paru kiri dan kanan',
+            'Diafragma → Menyaring debu di ujung hidung',
+            'Laring → Tempat pertukaran oksigen ke darah',
+            'Alveolus → Pipa bercincin tulang rawan di leher'
+          ],
+          answer: 'Bronkus → Cabang trakea menuju paru-paru kiri dan kanan',
+          explanation: 'Bronkus merupakan percabangan dari trakea yang mengarahkan udara ke paru-paru kanan dan paru-paru kiri.'
+        },
+        {
+          id: 'Q6',
+          type: 'Pilihan Ganda',
+          difficulty: 'Sedang',
+          timeLimit: 30,
+          materi: 'Peran Diafragma',
+          competency: 'Algoritma',
+          prompt: 'Apa yang terjadi pada diafragma saat kita menarik napas (menghirup udara)?',
+          options: [
+            'Diafragma berkontraksi dan mendatar sehingga rongga dada membesar',
+            'Diafragma mengendur dan menjadi sangat tinggi menekan paru-paru',
+            'Diafragma menutup saluran trakea sepenuhnya',
+            'Diafragma berubah menjadi gelembung udara'
+          ],
+          answer: 'Diafragma berkontraksi dan mendatar sehingga rongga dada membesar',
+          explanation: 'Saat menarik napas, otot diafragma berkontraksi dan mendatar sehingga volume rongga dada bertambah dan udara masuk ke paru-paru.'
+        },
+        {
+          id: 'Q7',
+          type: 'Benar / Salah',
+          difficulty: 'Sedang',
+          timeLimit: 25,
+          materi: 'Faring & Laring',
+          competency: 'Organisasi Data',
+          prompt: 'Pernyataan: "Faring merupakan persimpangan saluran udara dan makanan, sedangkan laring berada di pangkal tenggorokan."',
+          options: ['Benar', 'Salah'],
+          answer: 'Benar',
+          explanation: 'Benar! Faring menghubungkan rongga hidung/mulut dengan saluran berikutnya, lalu udara melewati laring menuju trakea.'
+        },
+        {
+          id: 'Q8',
+          type: 'Pilihan Ganda',
+          difficulty: 'Sulit',
+          timeLimit: 35,
+          materi: 'Urutan Perjalanan Udara',
+          competency: 'Algoritma',
+          prompt: 'Urutan perjalanan udara yang paling tepat dari luar tubuh menuju tempat pertukaran gas adalah ...',
+          options: [
+            'Hidung → Faring → Laring → Trakea → Bronkus → Bronkiolus → Alveolus',
+            'Hidung → Trakea → Alveolus → Bronkus → Faring → Laring',
+            'Alveolus → Bronkiolus → Bronkus → Trakea → Hidung',
+            'Laring → Hidung → Bronkus → Alveolus → Trakea'
+          ],
+          answer: 'Hidung → Faring → Laring → Trakea → Bronkus → Bronkiolus → Alveolus',
+          explanation: 'Udara masuk melalui hidung, lalu faring, laring, trakea, bronkus, bronkiolus, dan akhirnya tiba di alveolus.'
+        },
+        {
+          id: 'Q9',
+          type: 'Melengkapi Bagian Kosong',
+          difficulty: 'Sulit',
+          timeLimit: 35,
+          materi: 'Pengeluaran Karbon Dioksida',
+          competency: 'Analisis Data',
+          prompt: 'Saat mengembuskan napas, udara yang keluar dari paru-paru banyak mengandung ...',
+          options: [
+            'Karbon dioksida (CO₂) dan uap air',
+            'Oksigen murni tanpa zat sisa',
+            'Makanan yang belum tercerna',
+            'Cahaya matahari'
+          ],
+          answer: 'Karbon dioksida (CO₂) dan uap air',
+          explanation: 'Ketika mengembuskan napas, tubuh mengeluarkan karbon dioksida (CO₂) hasil sisa metabolisme beserta uap air.'
+        },
+        {
+          id: 'Q10',
+          type: 'Menjodohkan',
+          difficulty: 'Sulit',
+          timeLimit: 35,
+          materi: 'Analisis Fungsi & Kesehatan',
+          competency: 'Analisis Data',
+          prompt: 'Jika seseorang bernapas di lingkungan berdebu tanpa masker, organ manakah yang paling pertama bekerja keras menyaring kotoran dan bagaimana dampaknya jika kelebihan beban?',
+          options: [
+            'Hidung bekerja menyaring debu; jika berlebihan, debu dapat mengiritasi saluran napas hingga paru-paru',
+            'Diafragma menyaring debu; jika berlebihan, pita suara membesar',
+            'Alveolus menyaring debu; jika berlebihan, tulang rusuk menghilang',
+            'Faring menyaring debu; jika berlebihan, darah berhenti mengalir'
+          ],
+          answer: 'Hidung bekerja menyaring debu; jika berlebihan, debu dapat mengiritasi saluran napas hingga paru-paru',
+          explanation: 'Hidung adalah penyaring pertama. Jika debu terlalu banyak atau halus, sebagian dapat lolos dan mengganggu saluran napas hingga alveolus.'
+        }
+      ];
+
+      // -----------------------------------------------------------------------
+      // 2. SAFE STORAGE & TOAST HELPERS
+      // -----------------------------------------------------------------------
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed ?? fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          showToast('Penyimpanan browser penuh atau dibatasi.');
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const el = document.getElementById('toastBanner');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 3400);
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        if (!text || !text.trim()) {
+          showToast('Belum ada data untuk disalin.');
+          return;
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg || 'Data berhasil disalin!');
+        } catch (err) {
+          showToast('Gagal menyalin data. Silakan blok teks secara manual.');
+        }
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      // -----------------------------------------------------------------------
+      // 3. APPLICATION STATE & INITIAL SEEDING (ONLY IF EMPTY)
+      // -----------------------------------------------------------------------
+      const ALL_TABS = [
+        'pembukaan',
+        'tujuan',
+        'materi',
+        'eksplorasi',
+        'video',
+        'interaksi',
+        'latihan',
+        'rekap',
+        'refleksi'
+      ];
+
+      let fontScale = 1;
+      let currentTab = 'pembukaan';
+      let visitedTabs = new Set(readJSON(STORAGE_KEYS.VISITED_TABS, ['pembukaan']));
+      let studentIdentity = readJSON(STORAGE_KEYS.STUDENT_IDENTITY, null);
+
+      // Quiz Runtime State
+      let quizQuestions = [];
+      let currentQIndex = 0;
+      let userAnswers = []; // { questionId, selectedOption, isCorrect, skippedOrTimedOut, timeSpent }
+      let questionTimerId = null;
+      let remainingSeconds = 0;
+      let questionStartTime = 0;
+      let quizActive = false;
+
+      // -----------------------------------------------------------------------
+      // 4. ACCESSIBILITY & SIDEBAR DRAWER CONTROLS
+      // -----------------------------------------------------------------------
+      function initAccessibilityAndSidebar() {
+        const decBtn = document.getElementById('fontDecBtn');
+        const incBtn = document.getElementById('fontIncBtn');
+        const contrastBtn = document.getElementById('contrastBtn');
+        const menuToggleBtn = document.getElementById('menuToggleBtn');
+        const sidebar = document.getElementById('mainSidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+
+        decBtn.addEventListener('click', () => {
+          fontScale = Math.max(0.9, Number((fontScale - 0.08).toFixed(2)));
+          document.documentElement.style.setProperty('--font-scale', String(fontScale));
+          showToast(`Ukuran huruf: ${Math.round(fontScale * 100)}%`);
+        });
+
+        incBtn.addEventListener('click', () => {
+          fontScale = Math.min(1.32, Number((fontScale + 0.08).toFixed(2)));
+          document.documentElement.style.setProperty('--font-scale', String(fontScale));
+          showToast(`Ukuran huruf: ${Math.round(fontScale * 100)}%`);
+        });
+
+        contrastBtn.addEventListener('click', () => {
+          const enabled = document.body.classList.toggle('high-contrast');
+          contrastBtn.setAttribute('aria-pressed', String(enabled));
+          showToast(enabled ? 'Mode kontras tinggi aktif.' : 'Mode warna normal aktif.');
+        });
+
+        function closeDrawer() {
+          sidebar.classList.remove('open');
+          backdrop.classList.remove('active');
+        }
+
+        menuToggleBtn.addEventListener('click', () => {
+          const isOpen = sidebar.classList.toggle('open');
+          backdrop.classList.toggle('active', isOpen);
+        });
+
+        backdrop.addEventListener('click', closeDrawer);
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-tab');
+            switchTab(tab);
+            closeDrawer();
+          });
+        });
+      }
+
+      function switchTab(tabName) {
+        if (!ALL_TABS.includes(tabName)) return;
+
+        // If quiz is active and user switches tabs intentionally, treat current question as auto-advanced
+        if (quizActive && currentTab === 'latihan' && tabName !== 'latihan') {
+          handleTabSwitchDuringQuiz();
+        }
+
+        currentTab = tabName;
+        visitedTabs.add(tabName);
+        writeJSON(STORAGE_KEYS.VISITED_TABS, Array.from(visitedTabs));
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+
+        document.querySelectorAll('.view-section').forEach((sec) => {
+          sec.classList.toggle('active', sec.id === `view-${tabName}`);
+        });
+
+        updateJourneyProgress();
+
+        if (tabName === 'rekap') {
+          renderAllRekapViews();
+        } else if (tabName === 'refleksi') {
+          syncReflectionIdentity();
+          renderReflectionRecap();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateJourneyProgress() {
+        const count = visitedTabs.size;
+        const pct = Math.round((count / ALL_TABS.length) * 100);
+        document.getElementById('journeyPercentText').textContent = `${pct}%`;
+        document.getElementById('journeyVisitedText').textContent = `${count} dari ${ALL_TABS.length} menu dikunjungi`;
+        document.getElementById('journeyProgressFill').style.width = `${pct}%`;
+        document.getElementById('journeyProgressBar').setAttribute('aria-valuenow', String(pct));
+      }
+
+      function updateSidebarStudentLabel() {
+        const el = document.getElementById('sidebarStudentName');
+        if (studentIdentity && studentIdentity.nama) {
+          el.textContent = `${studentIdentity.nama} (${studentIdentity.kelas})`;
+        } else {
+          el.textContent = 'Belum diisi (Isi di Menu Latihan)';
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. MENU 1: PEMBUKAAN INTERACTIONS
+      // -----------------------------------------------------------------------
+      function initPembukaan() {
+        const feelingReplies = {
+          'Semangat & Ceria 😄': 'Hebat sekali! Semangat ceriamu akan membuat belajar organ pernapasan makin seru dan mudah diingat.',
+          'Tenang & Siap 🙂': 'Keren! Pikiran yang tenang sangat membantu kita memahami urutan dan fungsi organ pernapasan dengan jelas.',
+          'Agak Mengantuk 🥱': 'Yuk tarik napas dalam-dalam lewat hidung selama 3 detik lalu embuskan perlahan. Segar kembali dan lanjutkan pelan-pelan!',
+          'Butuh Semangat 💪': 'Kamu pasti bisa! Kita belajar sedikit demi sedikit ya—setiap usaha kecil itu berharga.'
+        };
+
+        document.querySelectorAll('.feeling-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.feeling-opt').forEach((b) => b.classList.remove('btn-primary'));
+            btn.classList.add('btn-primary');
+            const val = btn.getAttribute('data-feeling');
+            const box = document.getElementById('openingFeelingReply');
+            box.style.display = 'block';
+            box.innerHTML = `<strong>Tanggapanmu: ${val}</strong><p style="margin:6px 0 0;">${feelingReplies[val] || ''}</p>`;
+          });
+        });
+
+        document.querySelectorAll('.ready-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-ready');
+            const box = document.getElementById('openingReadyReply');
+            box.style.display = 'block';
+            if (mode === 'yes') {
+              box.innerHTML = `
+                <strong>🌟 Siap Beraksi!</strong>
+                <p style="margin:6px 0 10px;">Yuk buka Tujuan Pembelajaran atau langsung masuk ke 5 Kartu Materi Pelajaran.</p>
+                <button type="button" class="btn btn-primary" onclick="switchTab('materi')">Buka Materi Pelajaran →</button>
+              `;
+            } else {
+              box.innerHTML = `
+                <strong>🌱 Pelan-Pelan Juga Hebat!</strong>
+                <p style="margin:6px 0 10px;">Kita mulai dari Tujuan Pembelajaran agar kamu tahu arah belajar hari ini.</p>
+                <button type="button" class="btn btn-outline" onclick="switchTab('tujuan')">Lihat Tujuan Pembelajaran →</button>
+              `;
+            }
+          });
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 6. MENU 2: TUJUAN PEMBELAJARAN POP-UP
+      // -----------------------------------------------------------------------
+      function initTujuanModal() {
+        const modal = document.getElementById('tujuanPopupModal');
+        const reopenBtn = document.getElementById('reopenTujuanPopupBtn');
+        const closeBtn = document.getElementById('closeTujuanModalBtn');
+
+        function openModal() {
+          modal.classList.add('active');
+        }
+        function closeModal() {
+          modal.classList.remove('active');
+          showToast('Tujuan pembelajaran telah dipahami. Semangat belajar!');
+        }
+
+        reopenBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 7. MENU 3: 5-PAGE MATERI CARDS & WORKING KEYWORD SEARCH
+      // -----------------------------------------------------------------------
+      let currentMateriPage = 0;
+      const TOTAL_MATERI_PAGES = 5;
+
+      function initMateri() {
+        function showMateriPage(idx) {
+          currentMateriPage = Math.max(0, Math.min(TOTAL_MATERI_PAGES - 1, idx));
+          document.querySelectorAll('.materi-page').forEach((el, i) => {
+            el.style.display = i === currentMateriPage ? 'block' : 'none';
+          });
+          document.querySelectorAll('#materiPageTabs .subtab-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', i === currentMateriPage);
+          });
+          document.getElementById('materiPageIndicator').textContent = `${currentMateriPage + 1} dari ${TOTAL_MATERI_PAGES}`;
+          document.getElementById('prevMateriPageBtn').disabled = currentMateriPage === 0;
+          document.getElementById('nextMateriPageBtn').disabled = currentMateriPage === TOTAL_MATERI_PAGES - 1;
+        }
+
+        document.querySelectorAll('#materiPageTabs .subtab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            showMateriPage(Number(btn.getAttribute('data-mpage')));
+          });
+        });
+
+        document.getElementById('prevMateriPageBtn').addEventListener('click', () => {
+          showMateriPage(currentMateriPage - 1);
+        });
+        document.getElementById('nextMateriPageBtn').addEventListener('click', () => {
+          showMateriPage(currentMateriPage + 1);
+        });
+
+        // Real keyword search across all 5 materi cards
+        function performMateriSearch() {
+          const query = document.getElementById('materiSearchInput').value.trim().toLowerCase();
+          const resultBox = document.getElementById('materiSearchResultBox');
+          if (!query) {
+            resultBox.style.display = 'none';
+            resultBox.innerHTML = '';
+            return;
+          }
+
+          const pages = Array.from(document.querySelectorAll('.materi-page'));
+          const matches = [];
+          pages.forEach((page, idx) => {
+            const heading = (page.querySelector('h2')?.textContent || '').trim();
+            const text = (page.innerText || '').trim();
+            if (text.toLowerCase().includes(query)) {
+              matches.push({ idx, heading, snippet: text.slice(0, 220) + '...' });
+            }
+          });
+
+          resultBox.style.display = 'block';
+          if (matches.length === 0) {
+            resultBox.innerHTML = `
+              <div class="card-soft" style="border-left:4px solid var(--danger);">
+                <strong>Tidak ditemukan hasil untuk "${escapeHtml(query)}".</strong>
+                <p style="margin:4px 0 0; font-size:0.9rem;">Coba kata kunci lain seperti <em>hidung, trakea, bronkus, alveolus, diafragma</em>, atau klik tombol <strong>Pencarian Materi Tambahan</strong>.</p>
+              </div>
+            `;
+          } else {
+            resultBox.innerHTML = `
+              <div class="card-soft" style="border-left:4px solid var(--primary);">
+                <strong>Ditemukan pada ${matches.length} bagian materi untuk "${escapeHtml(query)}":</strong>
+                <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+                  ${matches.map((m) => `
+                    <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                      <div>
+                        <strong>Bagian ${m.idx + 1}: ${escapeHtml(m.heading)}</strong>
+                        <div style="font-size:0.86rem; color:var(--text-muted);">${escapeHtml(m.snippet)}</div>
+                      </div>
+                      <button type="button" class="btn btn-outline goto-materi-hit" data-idx="${m.idx}" style="min-height:36px; padding:5px 12px;">Buka Bagian ${m.idx + 1}</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+            resultBox.querySelectorAll('.goto-materi-hit').forEach((b) => {
+              b.addEventListener('click', () => {
+                showMateriPage(Number(b.getAttribute('data-idx')));
+                document.getElementById('materiPagesContainer').scrollIntoView({ behavior: 'smooth' });
+              });
+            });
+          }
+        }
+
+        document.getElementById('materiSearchBtn').addEventListener('click', performMateriSearch);
+        document.getElementById('materiSearchInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') performMateriSearch();
+        });
+        document.getElementById('materiResetBtn').addEventListener('click', () => {
+          document.getElementById('materiSearchInput').value = '';
+          document.getElementById('materiSearchResultBox').style.display = 'none';
+          showMateriPage(0);
+        });
+
+        showMateriPage(0);
+      }
+
+      // -----------------------------------------------------------------------
+      // 8. MENU 4: EKSPLORASI VISUAL & LKPD
+      // -----------------------------------------------------------------------
+      function initEksplorasiAndLKPD() {
+        const organInfo = {
+          hidung: {
+            badge: 'Saluran Masuk Utama',
+            title: 'Hidung',
+            desc: 'Menyaring debu dengan rambut hidung & lendir, serta menghangatkan dan melembapkan udara sebelum masuk ke tenggorokan.'
+          },
+          trakea: {
+            badge: 'Batang Tenggorokan',
+            title: 'Trakea',
+            desc: 'Saluran udara bercincin tulang rawan yang menghubungkan laring ke bronkus dan membantu menyapu kotoran keluar.'
+          },
+          bronkus: {
+            badge: 'Cabang Paru-Paru',
+            title: 'Bronkus & Paru-Paru',
+            desc: 'Bronkus bercabang ke paru-paru kanan dan kiri lalu mengecil menjadi bronkiolus untuk mengantarkan udara.'
+          },
+          alveolus: {
+            badge: 'Pertukaran Gas',
+            title: 'Alveolus',
+            desc: 'Gelembung udara kecil di ujung bronkiolus tempat oksigen masuk ke darah dan karbon dioksida dilepaskan.'
+          },
+          diafragma: {
+            badge: 'Otot Pernapasan',
+            title: 'Diafragma',
+            desc: 'Sekat otot di bawah rongga dada yang membantu mengatur keluar-masuknya udara saat kita bernapas.'
+          }
+        };
+
+        document.querySelectorAll('.organ-hotspot').forEach((spot) => {
+          spot.addEventListener('click', () => {
+            const key = spot.getAttribute('data-organ');
+            const info = organInfo[key];
+            if (!info) return;
+            document.getElementById('organDetailBadge').textContent = info.badge;
+            document.getElementById('organDetailTitle').textContent = info.title;
+            document.getElementById('organDetailDesc').textContent = info.desc;
+          });
+        });
+
+        // Load saved LKPD
+        const savedLkpd = readJSON(STORAGE_KEYS.LKPD, { lkpd1: '', lkpd2: '', lkpd3: '' });
+        document.getElementById('lkpd1').value = savedLkpd.lkpd1 || '';
+        document.getElementById('lkpd2').value = savedLkpd.lkpd2 || '';
+        document.getElementById('lkpd3').value = savedLkpd.lkpd3 || '';
+
+        document.getElementById('saveLkpdBtn').addEventListener('click', () => {
+          const payload = {
+            lkpd1: document.getElementById('lkpd1').value.trim(),
+            lkpd2: document.getElementById('lkpd2').value.trim(),
+            lkpd3: document.getElementById('lkpd3').value.trim()
+          };
+          writeJSON(STORAGE_KEYS.LKPD, payload);
+          document.getElementById('lkpdStatusMsg').textContent = '✅ Jawaban LKPD berhasil disimpan di perangkat ini.';
+          showToast('LKPD tersimpan!');
+        });
+
+        document.getElementById('copyLkpdBtn').addEventListener('click', () => {
+          const text = [
+            `LKPD IPAS Kelas IV - ${SCHOOL_NAME}`,
+            `1. Organ pernapasan: ${document.getElementById('lkpd1').value.trim() || '-'}`,
+            `2. Fungsi alveolus & diafragma: ${document.getElementById('lkpd2').value.trim() || '-'}`,
+            `3. Kebiasaan sehat: ${document.getElementById('lkpd3').value.trim() || '-'}`
+          ].join('\n');
+          copyTextToClipboard(text, 'Jawaban LKPD berhasil disalin!');
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 9. MENU 5: VIDEO TOPIC KEYWORD FILTER
+      // -----------------------------------------------------------------------
+      function initVideoSection() {
+        const input = document.getElementById('videoKeywordInput');
+        const filterBtn = document.getElementById('videoFilterBtn');
+        const showAllBtn = document.getElementById('videoShowAllBtn');
+        const emptyMsg = document.getElementById('videoEmptyMsg');
+
+        function runFilter() {
+          const kw = input.value.trim().toLowerCase();
+          const items = document.querySelectorAll('.vtopic-item');
+          let visibleCount = 0;
+
+          items.forEach((item) => {
+            const hay = `${item.textContent} ${item.getAttribute('data-keywords') || ''}`.toLowerCase();
+            const match = !kw || hay.includes(kw);
+            item.style.display = match ? 'block' : 'none';
+            if (match) visibleCount++;
+          });
+
+          emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        filterBtn.addEventListener('click', runFilter);
+        input.addEventListener('input', runFilter);
+        showAllBtn.addEventListener('click', () => {
+          input.value = '';
+          runFilter();
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 10. MENU 6: INTERAKSI PEMBELAJARAN (4 ACTIVITIES + GROWTH MINDSET)
+      // -----------------------------------------------------------------------
+      const CORRECT_ORDER = [
+        'Hidung (menyaring & menghangatkan udara)',
+        'Faring & Laring (jalur tekak & pangkal tenggorokan)',
+        'Trakea (batang tenggorokan bercincin tulang rawan)',
+        'Bronkus & Bronkiolus (cabang saluran ke paru-paru)',
+        'Alveolus (tempat pertukaran O₂ dan CO₂)'
+      ];
+      let currentOrderList = [];
+
+      function initInteraksi() {
+        document.querySelectorAll('#interaksiSubtabs .subtab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const act = btn.getAttribute('data-act');
+            document.querySelectorAll('#interaksiSubtabs .subtab-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.interaksi-panel').forEach((p) => {
+              p.style.display = p.id === `act-${act}` ? 'block' : 'none';
+            });
+          });
+        });
+
+        // Activity 1: Ordering
+        function renderOrderList() {
+          const ul = document.getElementById('orderList');
+          ul.innerHTML = '';
+          currentOrderList.forEach((itemText, index) => {
+            const li = document.createElement('li');
+            li.className = 'card';
+            li.style.padding = '10px 14px';
+            li.style.display = 'flex';
+            li.style.alignItems = 'center';
+            li.style.justifyContent = 'space-between';
+            li.style.gap = '10px';
+            li.innerHTML = `
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="badge badge-teal">${index + 1}</span>
+                <span style="font-weight:700;">${escapeHtml(itemText)}</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-outline move-up" data-i="${index}" style="min-height:34px; padding:4px 10px;" ${index === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" class="btn btn-outline move-down" data-i="${index}" style="min-height:34px; padding:4px 10px;" ${index === currentOrderList.length - 1 ? 'disabled' : ''}>↓</button>
+              </div>
+            `;
+            ul.appendChild(li);
+          });
+
+          ul.querySelectorAll('.move-up').forEach((b) => {
+            b.addEventListener('click', () => {
+              const i = Number(b.getAttribute('data-i'));
+              if (i > 0) {
+                [currentOrderList[i - 1], currentOrderList[i]] = [currentOrderList[i], currentOrderList[i - 1]];
+                renderOrderList();
+              }
+            });
+          });
+
+          ul.querySelectorAll('.move-down').forEach((b) => {
+            b.addEventListener('click', () => {
+              const i = Number(b.getAttribute('data-i'));
+              if (i < currentOrderList.length - 1) {
+                [currentOrderList[i + 1], currentOrderList[i]] = [currentOrderList[i], currentOrderList[i + 1]];
+                renderOrderList();
+              }
+            });
+          });
+        }
+
+        function resetOrderActivity() {
+          currentOrderList = shuffleArray(CORRECT_ORDER);
+          document.getElementById('orderFeedback').innerHTML = '';
+          renderOrderList();
+        }
+
+        document.getElementById('resetOrderBtn').addEventListener('click', resetOrderActivity);
+        document.getElementById('checkOrderBtn').addEventListener('click', () => {
+          const isAllRight = currentOrderList.every((val, idx) => val === CORRECT_ORDER[idx]);
+          const fb = document.getElementById('orderFeedback');
+          if (isAllRight) {
+            fb.innerHTML = `<div class="badge badge-green" style="padding:10px 14px; border-radius:12px;">🌟 Luar biasa! Urutan perjalanan udara dari hidung hingga alveolus sudah tepat. Terus pertahankan ketelitianmu!</div>`;
+          } else {
+            fb.innerHTML = `<div class="badge badge-amber" style="padding:10px 14px; border-radius:12px;">🌱 Hampir tepat! Coba perhatikan kembali bagian mana yang masuk lebih dulu setelah hidung dan tenggorokan. Setiap percobaan melatih otakmu!</div>`;
+          }
+        });
+        resetOrderActivity();
+
+        // Activity 2: Matching
+        document.getElementById('checkMatchBtn').addEventListener('click', () => {
+          const h = document.getElementById('matchHidung').value;
+          const a = document.getElementById('matchAlveolus').value;
+          const d = document.getElementById('matchDiafragma').value;
+          const fb = document.getElementById('matchFeedback');
+
+          if (!h || !a || !d) {
+            fb.innerHTML = `<div class="badge badge-red" style="padding:10px 14px; border-radius:12px;">Lengkapi semua pilihan organ terlebih dahulu ya.</div>`;
+            return;
+          }
+
+          let score = 0;
+          if (h === 'saring') score++;
+          if (a === 'tukar') score++;
+          if (d === 'sekat') score++;
+
+          if (score === 3) {
+            fb.innerHTML = `<div class="badge badge-green" style="padding:10px 14px; border-radius:12px;">🎉 Tepat sekali (3/3)! Kamu memahami fungsi hidung, alveolus, dan diafragma dengan baik.</div>`;
+          } else {
+            fb.innerHTML = `<div class="badge badge-amber" style="padding:10px 14px; border-radius:12px;">💪 Kamu mendapat ${score}/3 tepat. Ingat: Alveolus menukar gas O₂ &amp; CO₂, sedangkan Diafragma membantu gerak napas. Coba sesuaikan lagi!</div>`;
+          }
+        });
+
+        // Activity 3: Fill in Blanks
+        document.getElementById('checkFillBtn').addEventListener('click', () => {
+          const f1 = document.getElementById('fill1').value;
+          const f2 = document.getElementById('fill2').value;
+          const fb = document.getElementById('fillFeedback');
+
+          if (!f1 || !f2) {
+            fb.innerHTML = `<div class="badge badge-red" style="padding:10px 14px; border-radius:12px;">Pilih jawaban untuk kedua kalimat terlebih dahulu.</div>`;
+            return;
+          }
+
+          if (f1 === 'trakea' && f2 === 'oksigen') {
+            fb.innerHTML = `<div class="badge badge-green" style="padding:10px 14px; border-radius:12px;">🌟 Hebat! Kedua kalimat dilengkapi dengan tepat. Semangatmu menumbuhkan pemahaman yang kokoh!</div>`;
+          } else {
+            fb.innerHTML = `<div class="badge badge-amber" style="padding:10px 14px; border-radius:12px;">🌱 Bagus sudah mencoba! Coba periksa kembali: pipa bercincin tulang rawan adalah Trakea, dan udara masuk kaya Oksigen (O₂).</div>`;
+          }
+        });
+
+        // Activity 4: Breathing Simulation
+        const simBadge = document.getElementById('simBadge');
+        const simTitle = document.getElementById('simTitle');
+        const simDesc = document.getElementById('simDesc');
+        const simMeter = document.getElementById('simVolumeMeter');
+
+        document.getElementById('inhaleBtn').addEventListener('click', () => {
+          simBadge.className = 'badge badge-blue';
+          simBadge.textContent = 'Fase Menarik Napas (Inspirasi)';
+          simTitle.textContent = 'Udara Kaya Oksigen (O₂) Masuk ke Paru-Paru';
+          simDesc.textContent = 'Diafragma mendatar, rongga dada mengembang, udara mengalir ke alveolus untuk bertukar dengan darah.';
+          simMeter.textContent = '85%';
+        });
+
+        document.getElementById('exhaleBtn').addEventListener('click', () => {
+          simBadge.className = 'badge badge-amber';
+          simBadge.textContent = 'Fase Mengembuskan Napas (Ekshalasi)';
+          simTitle.textContent = 'Udara Mengandung Karbon Dioksida (CO₂) Keluar';
+          simDesc.textContent = 'Diafragma melengkung ke atas, rongga dada mengecil, dan karbon dioksida dikeluarkan melalui saluran napas.';
+          simMeter.textContent = '25%';
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 11. MENU 7: QUIZ ENGINE (10 QUESTIONS, RANDOMIZED, LOCKED, TIMED, TAB-GUARD)
+      // -----------------------------------------------------------------------
+      function initQuiz() {
+        const startBtn = document.getElementById('startQuizBtn');
+        const prevBtn = document.getElementById('prevQuestionBtn');
+        const nextBtn = document.getElementById('nextQuestionBtn');
+        const finishBtn = document.getElementById('finishQuizBtn');
+
+        // Pre-fill identity if already saved
+        if (studentIdentity) {
+          document.getElementById('studentNameInput').value = studentIdentity.nama || '';
+          if (studentIdentity.kelas) {
+            document.getElementById('studentClassInput').value = studentIdentity.kelas;
+          }
+          document.getElementById('studentSchoolInput').value = studentIdentity.sekolah || SCHOOL_NAME;
+        }
+
+        startBtn.addEventListener('click', () => {
+          const nama = document.getElementById('studentNameInput').value.trim();
+          const kelas = document.getElementById('studentClassInput').value.trim();
+          const sekolah = document.getElementById('studentSchoolInput').value.trim();
+          const errEl = document.getElementById('identityErrorMsg');
+
+          if (!nama || !kelas || !sekolah) {
+            errEl.style.display = 'block';
+            errEl.textContent = 'Nama Lengkap, Kelas, dan Asal Sekolah wajib diisi sebelum memulai latihan.';
+            return;
+          }
+
+          errEl.style.display = 'none';
+          studentIdentity = { nama, kelas, sekolah };
+          writeJSON(STORAGE_KEYS.STUDENT_IDENTITY, studentIdentity);
+          updateSidebarStudentLabel();
+          recordActiveStudentInCanvas(studentIdentity);
+
+          // Randomize question order AND options per attempt
+          quizQuestions = shuffleArray(QUESTION_BANK).map((q) => ({
+            ...q,
+            shuffledOptions: shuffleArray(q.options)
+          }));
+          userAnswers = quizQuestions.map((q) => ({
+            questionId: q.id,
+            selectedOption: null,
+            isCorrect: false,
+            timedOutOrLeftTab: false,
+            timeSpent: 0
+          }));
+          currentQIndex = 0;
+          quizActive = true;
+
+          document.getElementById('quizIdentityStage').style.display = 'none';
+          document.getElementById('quizSummaryStage').style.display = 'none';
+          document.getElementById('quizActiveStage').style.display = 'block';
+
+          renderQuestion(0);
+        });
+
+        prevBtn.addEventListener('click', () => {
+          if (!quizActive) return;
+          recordElapsedForCurrentQuestion();
+          if (currentQIndex > 0) {
+            renderQuestion(currentQIndex - 1);
+          }
+        });
+
+        nextBtn.addEventListener('click', () => {
+          if (!quizActive) return;
+          recordElapsedForCurrentQuestion();
+          if (currentQIndex < quizQuestions.length - 1) {
+            renderQuestion(currentQIndex + 1);
+          }
+        });
+
+        finishBtn.addEventListener('click', () => {
+          if (!quizActive) return;
+          recordElapsedForCurrentQuestion();
+          finalizeQuiz();
+        });
+
+        // Auto-advance to next question when switching browser tabs or window focus
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && quizActive && currentTab === 'latihan') {
+            handleTabSwitchDuringQuiz();
+          }
+        });
+
+        window.addEventListener('blur', () => {
+          if (quizActive && currentTab === 'latihan') {
+            handleTabSwitchDuringQuiz();
+          }
+        });
+      }
+
+      function handleTabSwitchDuringQuiz() {
+        if (!quizActive) return;
+        clearInterval(questionTimerId);
+        recordElapsedForCurrentQuestion();
+        const ansObj = userAnswers[currentQIndex];
+        if (ansObj && ansObj.selectedOption === null) {
+          ansObj.timedOutOrLeftTab = true;
+        }
+        showToast('Perpindahan tab terdeteksi: soal otomatis dialihkan ke soal berikutnya.');
+        if (currentQIndex < quizQuestions.length - 1) {
+          renderQuestion(currentQIndex + 1);
+        } else {
+          finalizeQuiz();
+        }
+      }
+
+      function recordElapsedForCurrentQuestion() {
+        if (!questionStartTime || !userAnswers[currentQIndex]) return;
+        const sec = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+        userAnswers[currentQIndex].timeSpent += sec;
+        questionStartTime = Date.now();
+      }
+
+      function renderQuestion(index) {
+        clearInterval(questionTimerId);
+        currentQIndex = index;
+        const q = quizQuestions[index];
+        const ansState = userAnswers[index];
+
+        document.getElementById('qCounterBadge').textContent = `Soal ${index + 1} dari ${quizQuestions.length}`;
+        document.getElementById('qDiffBadge').textContent = `Tingkat: ${q.difficulty}`;
+        document.getElementById('qCompBadge').textContent = q.competency;
+        document.getElementById('qTypeLabel').textContent = `Jenis Soal: ${q.type}`;
+        document.getElementById('qPromptText').textContent = q.prompt;
+
+        const pct = Math.round(((index + 1) / quizQuestions.length) * 100);
+        document.getElementById('quizProgressFill').style.width = `${pct}%`;
+
+        const optionsBox = document.getElementById('qOptionsContainer');
+        const expBox = document.getElementById('qExplanationBox');
+        optionsBox.innerHTML = '';
+        expBox.style.display = 'none';
+        expBox.innerHTML = '';
+
+        const isAnswered = ansState.selectedOption !== null;
+
+        q.shuffledOptions.forEach((optText) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-card';
+          btn.textContent = optText;
+          btn.disabled = isAnswered;
+
+          if (isAnswered) {
+            if (optText === ansState.selectedOption) {
+              btn.classList.add(ansState.isCorrect ? 'selected-correct' : 'selected-wrong');
+            }
+            if (optText === q.answer && !ansState.isCorrect) {
+              btn.classList.add('reveal-correct');
+            }
+          }
+
+          btn.addEventListener('click', () => {
+            if (userAnswers[index].selectedOption !== null) return;
+            clearInterval(questionTimerId);
+            recordElapsedForCurrentQuestion();
+
+            const correct = optText === q.answer;
+            userAnswers[index].selectedOption = optText;
+            userAnswers[index].isCorrect = correct;
+
+            // Lock all option buttons immediately
+            optionsBox.querySelectorAll('button.option-card').forEach((b) => {
+              b.disabled = true;
+              if (b.textContent === optText) {
+                b.classList.add(correct ? 'selected-correct' : 'selected-wrong');
+              }
+              if (b.textContent === q.answer && !correct) {
+                b.classList.add('reveal-correct');
+              }
+            });
+
+            renderQuestionFeedback(q, correct);
+          });
+
+          optionsBox.appendChild(btn);
+        });
+
+        if (isAnswered) {
+          renderQuestionFeedback(q, ansState.isCorrect);
+        }
+
+        // Navigation buttons
+        document.getElementById('prevQuestionBtn').disabled = index === 0;
+        const isLast = index === quizQuestions.length - 1;
+        document.getElementById('nextQuestionBtn').style.display = isLast ? 'none' : 'inline-flex';
+        document.getElementById('finishQuizBtn').style.display = isLast ? 'inline-flex' : 'none';
+
+        // Start timer per question (unless already answered)
+        questionStartTime = Date.now();
+        remainingSeconds = q.timeLimit;
+        updateTimerLabel();
+
+        if (!isAnswered) {
+          questionTimerId = setInterval(() => {
+            remainingSeconds--;
+            updateTimerLabel();
+            if (remainingSeconds <= 0) {
+              clearInterval(questionTimerId);
+              recordElapsedForCurrentQuestion();
+              userAnswers[index].timedOutOrLeftTab = true;
+              showToast('Waktu soal habis! Otomatis lanjut ke soal berikutnya.');
+              if (index < quizQuestions.length - 1) {
+                renderQuestion(index + 1);
+              } else {
+                finalizeQuiz();
+              }
+            }
+          }, 1000);
+        }
+      }
+
+      function updateTimerLabel() {
+        const el = document.getElementById('qTimerText');
+        if (el) {
+          el.textContent = `⏱️ Sisa Waktu: ${Math.max(0, remainingSeconds)} detik`;
+        }
+      }
+
+      function renderQuestionFeedback(q, isCorrect) {
+        const expBox = document.getElementById('qExplanationBox');
+        expBox.style.display = 'block';
+        if (isCorrect) {
+          expBox.innerHTML = `
+            <div class="card-soft" style="background:var(--success-bg); border-color:var(--success-border);">
+              <strong style="color:var(--success);">🌟 Hebat! Jawabanmu Benar — Pola Pikir Bertumbuh!</strong>
+              <p style="margin:4px 0 0; font-size:0.93rem;">${escapeHtml(q.explanation)}</p>
+            </div>
+          `;
+        } else {
+          expBox.innerHTML = `
+            <div class="card-soft" style="background:var(--warning-bg); border-color:var(--warning-border);">
+              <strong style="color:var(--warning);">🌱 Belum Tepat, Tapi Ini Kesempatan Belajar!</strong>
+              <p style="margin:4px 0 4px; font-size:0.93rem;">Jawaban yang tepat: <strong>${escapeHtml(q.answer)}</strong></p>
+              <p style="margin:0; font-size:0.92rem;"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</p>
+            </div>
+          `;
+        }
+      }
+
+      function finalizeQuiz() {
+        clearInterval(questionTimerId);
+        quizActive = false;
+
+        const correctCount = userAnswers.filter((a) => a.isCorrect).length;
+        const totalQ = quizQuestions.length;
+        const wrongOrUnanswered = totalQ - correctCount;
+        const score = Math.round((correctCount / totalQ) * 100);
+        const totalDurationSec = userAnswers.reduce((acc, a) => acc + (a.timeSpent || 0), 0);
+        const completedAt = new Date().toLocaleString('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        // Difficulty breakdown
+        const diffStats = { Mudah: { right: 0, total: 0 }, Sedang: { right: 0, total: 0 }, Sulit: { right: 0, total: 0 } };
+        const answerDetails = quizQuestions.map((q, idx) => {
+          const ua = userAnswers[idx] || { selectedOption: null, isCorrect: false, timeSpent: 0 };
+          if (diffStats[q.difficulty]) {
+            diffStats[q.difficulty].total++;
+            if (ua.isCorrect) diffStats[q.difficulty].right++;
+          }
+          return {
+            questionId: q.id,
+            materi: q.materi,
+            competency: q.competency,
+            difficulty: q.difficulty,
+            selectedOption: ua.selectedOption,
+            isCorrect: Boolean(ua.isCorrect),
+            timeSpent: ua.timeSpent || 0
+          };
+        });
+
+        const record = {
+          id: `attempt_${Date.now()}`,
+          nama: studentIdentity.nama,
+          kelas: studentIdentity.kelas,
+          sekolah: studentIdentity.sekolah,
+          skor: score,
+          benar: correctCount,
+          salah: wrongOrUnanswered,
+          waktuSelesai: completedAt,
+          durationSec: totalDurationSec,
+          details: answerDetails
+        };
+
+        saveQuizResultToRekap(record);
+
+        // Growth Mindset closing feedback
+        let mindsetMsg = '';
+        if (score >= 80) {
+          mindsetMsg = 'Luar biasa! Pemahamanmu sangat kuat. Terus jaga rasa ingin tahu dan bagikan ilmu sehatmu kepada teman dan keluarga.';
+        } else if (score >= 60) {
+          mindsetMsg = 'Bagus sekali! Kamu sudah memahami banyak hal. Pelajari kembali bagian soal yang masih menantang agar makin mantap.';
+        } else {
+          mindsetMsg = 'Setiap tantangan adalah tangga menuju kemajuan! Ulangi kartu materi dan interaksi singkat, lalu coba lagi dengan penuh percaya diri.';
+        }
+
+        document.getElementById('quizActiveStage').style.display = 'none';
+        const summaryStage = document.getElementById('quizSummaryStage');
+        summaryStage.style.display = 'block';
+        summaryStage.innerHTML = `
+          <div class="card" style="border:2px solid var(--primary);">
+            <span class="badge badge-green">🎉 Latihan Selesai &amp; Tersimpan ke Rekap Nilai</span>
+            <h2 style="font-size:1.35rem; margin-top:8px;">Hasil Latihan: ${escapeHtml(record.nama)}</h2>
+            <p style="margin:4px 0 14px; color:var(--text-muted);">
+              Kelas: <strong>${escapeHtml(record.kelas)}</strong> • Asal Sekolah: <strong>${escapeHtml(record.sekolah)}</strong> • Waktu Selesai: <strong>${escapeHtml(record.waktuSelesai)}</strong>
+            </p>
+
+            <div class="grid-3" style="margin-bottom:16px;">
+              <div class="card-soft" style="text-align:center;">
+                <div style="font-size:0.85rem; font-weight:700; color:var(--text-muted);">SKOR AKHIR</div>
+                <div style="font-size:2rem; font-weight:800; color:var(--primary);">${score}</div>
+              </div>
+              <div class="card-soft" style="text-align:center;">
+                <div style="font-size:0.85rem; font-weight:700; color:var(--success);">JAWABAN BENAR</div>
+                <div style="font-size:2rem; font-weight:800; color:var(--success);">${correctCount} / ${totalQ}</div>
+              </div>
+              <div class="card-soft" style="text-align:center;">
+                <div style="font-size:0.85rem; font-weight:700; color:var(--danger);">SALAH / BELUM TERJAWAB</div>
+                <div style="font-size:2rem; font-weight:800; color:var(--danger);">${wrongOrUnanswered} / ${totalQ}</div>
+              </div>
+            </div>
+
+            <h3 style="font-size:1.08rem; margin-bottom:8px;">Analisis Berdasarkan Tingkat Kesulitan</h3>
+            <div class="grid-3" style="margin-bottom:14px;">
+              <div class="card-soft"><strong>Mudah:</strong> ${diffStats.Mudah.right} / ${diffStats.Mudah.total} benar</div>
+              <div class="card-soft"><strong>Sedang:</strong> ${diffStats.Sedang.right} / ${diffStats.Sedang.total} benar</div>
+              <div class="card-soft"><strong>Sulit:</strong> ${diffStats.Sulit.right} / ${diffStats.Sulit.total} benar</div>
+            </div>
+
+            <div class="card-soft" style="background:#f0fdfa; border-left:4px solid var(--primary); margin-bottom:16px;">
+              <strong>🌱 Umpan Balik Pola Pikir Bertumbuh:</strong>
+              <p style="margin:4px 0 0;">${mindsetMsg}</p>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" id="retryQuizBtn" class="btn btn-primary">🔄 Ulangi Latihan (Soal Teracak Baru)</button>
+              <button type="button" class="btn btn-outline" onclick="switchTab('rekap')">📊 Lihat Rekap Nilai</button>
+              <button type="button" class="btn btn-accent" onclick="switchTab('refleksi')">🪞 Isi Refleksi</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('retryQuizBtn').addEventListener('click', () => {
+          summaryStage.style.display = 'none';
+          document.getElementById('quizIdentityStage').style.display = 'block';
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 12. MENU 8: REKAP NILAI, SHARED CANVAS & TEACHER ANALYTICS
+      // -----------------------------------------------------------------------
+      function getScoreRecords() {
+        return readJSON(STORAGE_KEYS.SCORES, []);
+      }
+
+      function saveQuizResultToRekap(record) {
+        const list = getScoreRecords();
+        list.push(record);
+        writeJSON(STORAGE_KEYS.SCORES, list);
+
+        // Mirror into shared canvas sheet storage
+        const canvasData = readJSON(STORAGE_KEYS.SHARED_CANVAS, { activeStudents: [], submissions: [] });
+        canvasData.submissions.push({
+          id: record.id,
+          nama: record.nama,
+          kelas: record.kelas,
+          sekolah: record.sekolah,
+          skor: record.skor,
+          waktuSelesai: record.waktuSelesai,
+          device: navigator.userAgent.slice(0, 40)
+        });
+        writeJSON(STORAGE_KEYS.SHARED_CANVAS, canvasData);
+      }
+
+      function recordActiveStudentInCanvas(identity) {
+        const canvasData = readJSON(STORAGE_KEYS.SHARED_CANVAS, { activeStudents: [], submissions: [] });
+        const key = `${identity.nama.toLowerCase()}|${identity.kelas.toLowerCase()}`;
+        if (!canvasData.activeStudents.some((s) => `${s.nama.toLowerCase()}|${s.kelas.toLowerCase()}` === key)) {
+          canvasData.activeStudents.push({
+            nama: identity.nama,
+            kelas: identity.kelas,
+            sekolah: identity.sekolah,
+            startedAt: new Date().toISOString()
+          });
+          writeJSON(STORAGE_KEYS.SHARED_CANVAS, canvasData);
+        }
+      }
+
+      function initRekapAndGuru() {
+        // Subtabs inside Guru Analytics
+        document.querySelectorAll('#guruAnalyticsTabs .subtab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const gtab = btn.getAttribute('data-gtab');
+            document.querySelectorAll('#guruAnalyticsTabs .subtab-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.guru-panel').forEach((p) => {
+              p.style.display = p.id === `gtab-${gtab}` ? 'block' : 'none';
+            });
+            if (gtab === 'analisis-kompetensi') {
+              drawCompetencyChart();
+            }
+          });
+        });
+
+        document.getElementById('compClassFilter').addEventListener('change', drawCompetencyChart);
+        document.getElementById('refreshRekapBtn').addEventListener('click', () => {
+          renderAllRekapViews();
+          showToast('Data rekap diperbarui.');
+        });
+
+        document.getElementById('copyRekapBtn').addEventListener('click', () => {
+          const rows = getScoreRecords();
+          if (rows.length === 0) {
+            showToast('Belum ada data nilai untuk disalin.');
+            return;
+          }
+          const lines = ['No | Nama | Kelas | Skor | Waktu Selesai'];
+          rows.forEach((r, i) => {
+            lines.push(`${i + 1} | ${r.nama} | ${r.kelas} | ${r.skor} | ${r.waktuSelesai}`);
+          });
+          copyTextToClipboard(lines.join('\n'), 'Rekapitulasi nilai berhasil disalin!');
+        });
+
+        // PIN Delete Modal ("4321")
+        const pinModal = document.getElementById('deletePinModal');
+        const pinInput = document.getElementById('deletePinInput');
+        const pinErr = document.getElementById('pinErrorWarning');
+
+        document.getElementById('openDeletePinModalBtn').addEventListener('click', () => {
+          pinInput.value = '';
+          pinErr.style.display = 'none';
+          pinModal.classList.add('active');
+          setTimeout(() => pinInput.focus(), 50);
+        });
+
+        document.getElementById('cancelDeletePinBtn').addEventListener('click', () => {
+          pinModal.classList.remove('active');
+        });
+
+        document.getElementById('confirmDeletePinBtn').addEventListener('click', () => {
+          const entered = pinInput.value.trim();
+          if (entered === DELETE_PIN) {
+            localStorage.removeItem(STORAGE_KEYS.SCORES);
+            localStorage.removeItem(STORAGE_KEYS.SHARED_CANVAS);
+            pinModal.classList.remove('active');
+            renderAllRekapViews();
+            showToast('Seluruh data rekap nilai pada LocalStorage telah dihapus.');
+          } else {
+            pinErr.style.display = 'block';
+            pinErr.textContent = 'Peringatan: PIN yang kamu masukkan salah. Data tidak dihapus.';
+          }
+        });
+
+        document.getElementById('runIndividualSearchBtn').addEventListener('click', renderIndividualAnalysis);
+        document.getElementById('searchStudentIndividual').addEventListener('input', renderIndividualAnalysis);
+      }
+
+      function renderAllRekapViews() {
+        const records = getScoreRecords();
+        const canvasData = readJSON(STORAGE_KEYS.SHARED_CANVAS, { activeStudents: [], submissions: [] });
+
+        // 1. Main Student Recap Table (No, Nama, Kelas, Skor, Waktu Selesai)
+        const tbody = document.getElementById('studentScoreTbody');
+        if (records.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada data nilai siswa yang tersimpan.</td></tr>`;
+        } else {
+          tbody.innerHTML = records
+            .map((r, idx) => `
+              <tr>
+                <td>${idx + 1}</td>
+                <td><strong>${escapeHtml(r.nama)}</strong></td>
+                <td>${escapeHtml(r.kelas)}</td>
+                <td><strong>${r.skor}</strong></td>
+                <td>${escapeHtml(r.waktuSelesai)}</td>
+              </tr>
+            `)
+            .join('');
+        }
+
+        // 2. REKAP MASTER SEMUA KELAS
+        const classSet = new Set(['IV A', 'IV B', 'IV (Empat)']);
+        records.forEach((r) => r.kelas && classSet.add(r.kelas));
+        (canvasData.activeStudents || []).forEach((s) => s.kelas && classSet.add(s.kelas));
+
+        const compFilterSelect = document.getElementById('compClassFilter');
+        const prevFilter = compFilterSelect.value || 'ALL';
+        compFilterSelect.innerHTML = `<option value="ALL">Semua kelas</option>` + Array.from(classSet)
+          .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+          .join('');
+        compFilterSelect.value = Array.from(classSet).includes(prevFilter) ? prevFilter : 'ALL';
+
+        const masterTbody = document.getElementById('masterKelasTbody');
+        masterTbody.innerHTML = Array.from(classSet)
+          .map((cls) => {
+            const clsCompleted = records.filter((r) => r.kelas === cls);
+            const clsActiveNames = new Set();
+            (canvasData.activeStudents || []).filter((s) => s.kelas === cls).forEach((s) => clsActiveNames.add(s.nama.toLowerCase()));
+            const completedNames = new Set(clsCompleted.map((r) => r.nama.toLowerCase()));
+
+            const allParticipants = new Set([...clsActiveNames, ...completedNames]);
+            const pesertaCount = allParticipants.size;
+            const selesaiCount = clsCompleted.length;
+            const aktifCount = Array.from(clsActiveNames).filter((n) => !completedNames.has(n)).length;
+
+            const avgScore = selesaiCount > 0
+              ? (clsCompleted.reduce((acc, item) => acc + Number(item.skor || 0), 0) / selesaiCount).toFixed(1)
+              : '0.0';
+
+            const passedCount = clsCompleted.filter((item) => Number(item.skor || 0) >= 70).length;
+            const ketuntasan = selesaiCount > 0
+              ? `${Math.round((passedCount / selesaiCount) * 100)}%`
+              : '0%';
+
+            return `
+              <tr>
+                <td><strong>${escapeHtml(cls)}</strong></td>
+                <td style="text-align:right;">${pesertaCount}</td>
+                <td style="text-align:right;">${aktifCount}</td>
+                <td style="text-align:right;">${selesaiCount}</td>
+                <td style="text-align:right;">${avgScore}</td>
+                <td style="text-align:right;">${ketuntasan}</td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        // 3. ANALISIS SOAL
+        const soalTbody = document.getElementById('analisisSoalTbody');
+        soalTbody.innerHTML = QUESTION_BANK.map((q) => {
+          let right = 0;
+          let wrong = 0;
+          let unanswered = 0;
+          let totalSec = 0;
+          let countSeen = 0;
+
+          records.forEach((rec) => {
+            const det = (rec.details || []).find((d) => d.questionId === q.id);
+            if (det) {
+              countSeen++;
+              totalSec += Number(det.timeSpent || 0);
+              if (det.isCorrect) right++;
+              else if (!det.selectedOption) unanswered++;
+              else wrong++;
+            }
+          });
+
+          const avgTime = countSeen > 0 ? `${Math.round(totalSec / countSeen)} dtk` : '0 dtk';
+          return `
+            <tr>
+              <td><strong>${q.id}</strong>: ${escapeHtml(q.prompt.slice(0, 48))}...</td>
+              <td>${escapeHtml(q.materi)}</td>
+              <td>${escapeHtml(q.competency)}</td>
+              <td style="text-align:right;">${right}</td>
+              <td style="text-align:right;">${wrong}</td>
+              <td style="text-align:right;">${unanswered}</td>
+              <td>${avgTime}</td>
+            </tr>
+          `;
+        }).join('');
+
+        // 4. ANALISIS SEMUA KELAS (Descriptive, neutral, no "terbaik"/"terburuk" labels)
+        const descBox = document.getElementById('allClassesDescriptiveBox');
+        if (records.length === 0) {
+          descBox.innerHTML = `<p style="margin:0;">Belum ada data pengerjaan kuis yang masuk. Analisis deskriptif akan muncul otomatis setelah ada siswa menyelesaikan latihan.</p>`;
+        } else {
+          const uniqueStudents = new Set(records.map((r) => r.nama.toLowerCase())).size;
+          const meanAll = (records.reduce((a, b) => a + b.skor, 0) / records.length).toFixed(1);
+          const avgSecs = Math.round(records.reduce((a, b) => a + (b.durationSec || 0), 0) / records.length);
+
+          // Score distribution buckets
+          const bLow = records.filter((r) => r.skor < 60).length;
+          const bMid = records.filter((r) => r.skor >= 60 && r.skor < 80).length;
+          const bHigh = records.filter((r) => r.skor >= 80).length;
+
+          descBox.innerHTML = `
+            <p><strong>Jumlah Peserta Selesai:</strong> ${records.length} pengerjaan dari ${uniqueStudents} nama unik.</p>
+            <p><strong>Tingkat Penyelesaian:</strong> ${records.length} sesi telah diselesaikan hingga tahap akhir.</p>
+            <p><strong>Rata-rata Nilai Keseluruhan:</strong> ${meanAll} (skala 0–100).</p>
+            <p><strong>Distribusi Nilai:</strong> Skor &lt; 60: ${bLow} siswa | Skor 60–79: ${bMid} siswa | Skor ≥ 80: ${bHigh} siswa.</p>
+            <p><strong>Rata-rata Waktu Pengerjaan:</strong> ${avgSecs} detik per sesi.</p>
+            <p style="margin-bottom:0;"><strong>Pola &amp; Kebutuhan Tindak Lanjut:</strong> Gunakan tabel Analisis Soal dan Analisis Individu untuk melihat materi atau kompetensi mana yang perlu penguatan tambahan pada pertemuan berikutnya.</p>
+          `;
+        }
+
+        // 5. Competency Chart & Individual & Tindak Lanjut
+        drawCompetencyChart();
+        renderIndividualAnalysis();
+        renderTindakLanjut(records);
+      }
+
+      function drawCompetencyChart() {
+        const canvas = document.getElementById('competencyChartCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const rect = canvas.getBoundingClientRect();
+        const width = Math.max(300, Math.floor(rect.width || 640));
+        const height = 320;
+        canvas.width = width;
+        canvas.height = height;
+
+        const selectedClass = document.getElementById('compClassFilter').value;
+        const records = getScoreRecords().filter((r) => selectedClass === 'ALL' || r.kelas === selectedClass);
+
+        // Compute mastery % per competency from actual answers
+        const percentages = COMPETENCIES.map((comp) => {
+          let total = 0;
+          let right = 0;
+          records.forEach((rec) => {
+            (rec.details || []).forEach((d) => {
+              if (d.competency === comp) {
+                total++;
+                if (d.isCorrect) right++;
+              }
+            });
+          });
+          return total > 0 ? Math.round((right / total) * 100) : 0;
+        });
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+
+        const padLeft = 44;
+        const padRight = 20;
+        const padTop = 28;
+        const padBottom = 78;
+        const chartW = Math.max(120, width - padLeft - padRight);
+        const chartH = height - padTop - padBottom;
+
+        // Horizontal grid lines (0%, 50%, 100%)
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.fillStyle = '#475569';
+        ctx.font = 'bold 11px Nunito, sans-serif';
+        [0, 50, 100].forEach((val) => {
+          const y = padTop + chartH - (val / 100) * chartH;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(width - padRight, y);
+          ctx.stroke();
+          ctx.fillText(`${val}%`, 6, y + 4);
+        });
+
+        const slotW = chartW / COMPETENCIES.length;
+        const barW = Math.max(14, Math.min(38, slotW * 0.56));
+
+        COMPETENCIES.forEach((comp, i) => {
+          const pct = percentages[i];
+          const barH = (pct / 100) * chartH;
+          const x = padLeft + i * slotW + (slotW - barW) / 2;
+          const y = padTop + chartH - barH;
+
+          ctx.fillStyle = pct >= 70 ? '#0d7377' : '#d97706';
+          ctx.fillRect(x, y, barW, barH);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 11px Nunito, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${pct}%`, x + barW / 2, Math.max(padTop - 6, y - 6));
+
+          // Short label underneath
+          ctx.fillStyle = '#334155';
+          ctx.font = '10px Nunito, sans-serif';
+          const shortLabel = comp.split(' ')[0];
+          ctx.fillText(shortLabel, x + barW / 2, padTop + chartH + 16);
+          if (comp.split(' ')[1]) {
+            ctx.fillText(comp.split(' ')[1], x + barW / 2, padTop + chartH + 29);
+          }
+        });
+        ctx.textAlign = 'left';
+      }
+
+      function renderIndividualAnalysis() {
+        const query = document.getElementById('searchStudentIndividual').value.trim().toLowerCase();
+        const container = document.getElementById('individualAnalysisResult');
+        const records = getScoreRecords();
+
+        if (records.length === 0) {
+          container.innerHTML = `<p style="margin:0;">Belum ada data siswa yang dapat dianalisis.</p>`;
+          return;
+        }
+
+        const matches = query
+          ? records.filter((r) => r.nama.toLowerCase().includes(query))
+          : [records[records.length - 1]];
+
+        if (matches.length === 0) {
+          container.innerHTML = `<p style="margin:0;">Tidak ditemukan siswa dengan nama "${escapeHtml(query)}".</p>`;
+          return;
+        }
+
+        const student = matches[matches.length - 1];
+        const details = student.details || [];
+        const unanswered = details.filter((d) => !d.selectedOption).length;
+        const mastered = [...new Set(details.filter((d) => d.isCorrect).map((d) => d.materi))];
+        const needsWork = [...new Set(details.filter((d) => !d.isCorrect).map((d) => d.materi))];
+
+        container.innerHTML = `
+          <h3 style="font-size:1.12rem; margin-bottom:8px;">Profil Hasil: ${escapeHtml(student.nama)} (${escapeHtml(student.kelas)})</h3>
+          <p><strong>Nilai:</strong> ${student.skor} | <strong>Benar:</strong> ${student.benar} | <strong>Salah:</strong> ${student.salah} | <strong>Tidak Dijawab:</strong> ${unanswered} | <strong>Waktu:</strong> ${student.durationSec || 0} detik</p>
+          <p><strong>Aktivitas:</strong> Menyelesaikan kuis interaktif organ pernapasan manusia pada ${escapeHtml(student.waktuSelesai)}.</p>
+          <p><strong>Pola Kesalahan:</strong> ${needsWork.length > 0 ? `Perlu ketelitian pada topik ${escapeHtml(needsWork.join(', '))}.` : 'Tidak ada kesalahan pada sesi terakhir.'}</p>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="card" style="padding:12px; background:#f0fdf4;">
+              <h4 style="margin:0 0 6px; color:var(--success);">Sudah dikuasai</h4>
+              <p style="margin:0; font-size:0.9rem;">${mastered.length > 0 ? escapeHtml(mastered.join(', ')) : 'Belum ada topik yang terjawab benar.'}</p>
+            </div>
+            <div class="card" style="padding:12px; background:#fffbeb;">
+              <h4 style="margin:0 0 6px; color:var(--warning);">Perlu diperkuat</h4>
+              <p style="margin:0; font-size:0.9rem;">${needsWork.length > 0 ? escapeHtml(needsWork.join(', ')) : 'Seluruh topik pada kuis terakhir sudah dikuasai.'}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTindakLanjut(records) {
+        const grid = document.getElementById('tindakLanjutGrid');
+        const pengayaan = [];
+        const penguatan = [];
+        const remedial = [];
+
+        records.forEach((r) => {
+          const weakCount = (r.details || []).filter((d) => !d.isCorrect).length;
+          if (r.skor >= 80 && weakCount <= 2) {
+            pengayaan.push(`${r.nama} (${r.kelas}) — Skor ${r.skor}`);
+          } else if (r.skor >= 60) {
+            penguatan.push(`${r.nama} (${r.kelas}) — Skor ${r.skor}, penguatan ${weakCount} butir`);
+          } else {
+            remedial.push(`${r.nama} (${r.kelas}) — Skor ${r.skor}, pendampingan ${weakCount} butir`);
+          }
+        });
+
+        grid.innerHTML = `
+          <div class="card-soft" style="border-top:4px solid var(--success);">
+            <h3 style="font-size:1.05rem; color:var(--success);">Pengayaan</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Siswa dengan capaian tinggi dan penguasaan merata:</p>
+            <ul style="padding-left:18px; margin:0; font-size:0.9rem;">
+              ${pengayaan.length ? pengayaan.map((x) => `<li>${escapeHtml(x)}</li>`).join('') : '<li>Belum ada data aktual</li>'}
+            </ul>
+          </div>
+          <div class="card-soft" style="border-top:4px solid var(--secondary);">
+            <h3 style="font-size:1.05rem; color:var(--secondary);">Penguatan</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Siswa yang memerlukan latihan tambahan pada submateri tertentu:</p>
+            <ul style="padding-left:18px; margin:0; font-size:0.9rem;">
+              ${penguatan.length ? penguatan.map((x) => `<li>${escapeHtml(x)}</li>`).join('') : '<li>Belum ada data aktual</li>'}
+            </ul>
+          </div>
+          <div class="card-soft" style="border-top:4px solid var(--accent);">
+            <h3 style="font-size:1.05rem; color:var(--warning);">Remedial</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Siswa yang membutuhkan bimbingan ulang &amp; pendampingan konsep:</p>
+            <ul style="padding-left:18px; margin:0; font-size:0.9rem;">
+              ${remedial.length ? remedial.map((x) => `<li>${escapeHtml(x)}</li>`).join('') : '<li>Belum ada data aktual</li>'}
+            </ul>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // 13. MENU 9: REFLEKSI & REKAP REFLEKSI SISWA
+      // -----------------------------------------------------------------------
+      let selectedReflectionEmotion = '';
+
+      function initReflection() {
+        document.querySelectorAll('.emo-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.emo-btn').forEach((b) => b.classList.remove('btn-primary'));
+            btn.classList.add('btn-primary');
+            selectedReflectionEmotion = btn.getAttribute('data-emo');
+          });
+        });
+
+        document.getElementById('submitReflectionBtn').addEventListener('click', () => {
+          syncReflectionIdentity();
+          const errEl = document.getElementById('reflectionFormError');
+
+          const nama = (document.getElementById('refManualName')?.value || studentIdentity?.nama || '').trim();
+          const kelas = (document.getElementById('refManualClass')?.value || studentIdentity?.kelas || '').trim();
+          const sekolah = (document.getElementById('refManualSchool')?.value || studentIdentity?.sekolah || SCHOOL_NAME).trim();
+
+          const q1 = document.getElementById('refQ1').value.trim();
+          const q2 = document.getElementById('refQ2').value.trim();
+          const q3 = document.getElementById('refQ3').value.trim();
+          const q4 = document.getElementById('refQ4').value.trim();
+          const q5 = document.getElementById('refQ5').value.trim();
+          const q6 = document.getElementById('refQ6').value.trim();
+
+          if (!nama || !kelas || !sekolah) {
+            errEl.style.display = 'block';
+            errEl.textContent = 'Lengkapi identitas siswa (Nama, Kelas, Asal Sekolah) terlebih dahulu.';
+            return;
+          }
+          if (!selectedReflectionEmotion) {
+            errEl.style.display = 'block';
+            errEl.textContent = 'Pilih salah satu emotikon perasaanmu terlebih dahulu.';
+            return;
+          }
+          if (!q1 && !q2 && !q4 && !q5) {
+            errEl.style.display = 'block';
+            errEl.textContent = 'Isi minimal beberapa pertanyaan refleksi agar ceritamu tersimpan bermakna.';
+            return;
+          }
+
+          errEl.style.display = 'none';
+          studentIdentity = { nama, kelas, sekolah };
+          writeJSON(STORAGE_KEYS.STUDENT_IDENTITY, studentIdentity);
+          updateSidebarStudentLabel();
+
+          const entry = {
+            nama,
+            kelas,
+            sekolah,
+            perasaan: selectedReflectionEmotion,
+            jawaban: { q1, q2, q3, q4, q5, q6 },
+            waktuPengisian: new Date().toLocaleString('id-ID', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            })
+          };
+
+          const list = readJSON(STORAGE_KEYS.REFLECTIONS, []);
+          list.push(entry);
+          writeJSON(STORAGE_KEYS.REFLECTIONS, list);
+
+          const successBox = document.getElementById('reflectionSuccessCard');
+          successBox.style.display = 'block';
+          successBox.innerHTML = `
+            <strong style="color:var(--success); font-size:1.05rem;">🌸 Terima kasih, ${escapeHtml(nama)}! Refleksimu sudah tersimpan.</strong>
+            <p style="margin:6px 0 0;">Setiap refleksi membantumu mengenali kekuatan diri dan langkah belajar berikutnya. Terus bertumbuh ya!</p>
+          `;
+
+          renderReflectionRecap();
+          showToast('Refleksi berhasil disimpan!');
+        });
+
+        document.getElementById('copyReflectionRecapBtn').addEventListener('click', () => {
+          const list = readJSON(STORAGE_KEYS.REFLECTIONS, []);
+          if (list.length === 0) {
+            showToast('Belum ada data refleksi untuk disalin.');
+            return;
+          }
+          const lines = list.map((item, i) => {
+            const ans = [
+              `Hal baru: ${item.jawaban.q1 || '-'}`,
+              `Paling dipahami: ${item.jawaban.q2 || '-'}`,
+              `Belum dipahami: ${item.jawaban.q3 || '-'}`,
+              `Kegiatan disukai: ${item.jawaban.q4 || '-'}`,
+              `Rencana: ${item.jawaban.q5 || '-'}`,
+              `Sikap diteladani: ${item.jawaban.q6 || '-'}`
+            ].join(' | ');
+            return `${i + 1}. ${item.nama} (${item.kelas}, ${item.sekolah}) - ${item.perasaan} - ${ans} [${item.waktuPengisian}]`;
+          });
+          copyTextToClipboard(lines.join('\n'), 'Rekap refleksi siswa berhasil disalin!');
+        });
+      }
+
+      function syncReflectionIdentity() {
+        const banner = document.getElementById('reflectionIdentityBanner');
+        if (studentIdentity && studentIdentity.nama && studentIdentity.kelas && studentIdentity.sekolah) {
+          banner.innerHTML = `
+            <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+              <span class="badge badge-green">✓ Identitas Otomatis dari Menu Latihan</span>
+              <span><strong>Nama:</strong> ${escapeHtml(studentIdentity.nama)}</span>
+              <span><strong>Kelas:</strong> ${escapeHtml(studentIdentity.kelas)}</span>
+              <span><strong>Asal Sekolah:</strong> ${escapeHtml(studentIdentity.sekolah)}</span>
+            </div>
+          `;
+        } else {
+          banner.innerHTML = `
+            <p style="margin:0 0 10px; font-weight:700;">Identitas siswa belum terisi di Menu Latihan. Silakan lengkapi di bawah ini:</p>
+            <div class="grid-3">
+              <input type="text" id="refManualName" class="input-control" placeholder="Nama Lengkap" />
+              <input type="text" id="refManualClass" class="input-control" placeholder="Kelas (misal: IV A)" />
+              <input type="text" id="refManualSchool" class="input-control" value="${SCHOOL_NAME}" />
+            </div>
+          `;
+        }
+      }
+
+      function renderReflectionRecap() {
+        const list = readJSON(STORAGE_KEYS.REFLECTIONS, []);
+        const tbody = document.getElementById('reflectionRecapTbody');
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Belum ada refleksi siswa yang dikirim.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = list.map((item, idx) => {
+          const j = item.jawaban || {};
+          const summaryHtml = `
+            <div><strong>1. Hal baru:</strong> ${escapeHtml(j.q1 || '-')}</div>
+            <div><strong>2. Paling dipahami:</strong> ${escapeHtml(j.q2 || '-')}</div>
+            <div><strong>3. Belum dipahami:</strong> ${escapeHtml(j.q3 || '-')}</div>
+            <div><strong>4. Kegiatan disukai:</strong> ${escapeHtml(j.q4 || '-')}</div>
+            <div><strong>5. Rencana:</strong> ${escapeHtml(j.q5 || '-')}</div>
+            <div><strong>6. Sikap baik:</strong> ${escapeHtml(j.q6 || '-')}</div>
+          `;
+          return `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${escapeHtml(item.nama)}</strong></td>
+              <td>${escapeHtml(item.kelas)}</td>
+              <td>${escapeHtml(item.sekolah)}</td>
+              <td>${escapeHtml(item.perasaan)}</td>
+              <td style="min-width:240px; font-size:0.86rem;">${summaryHtml}</td>
+              <td>${escapeHtml(item.waktuPengisian)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // -----------------------------------------------------------------------
+      // 14. UTILITY ESCAPE & BOOTSTRAP
+      // -----------------------------------------------------------------------
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Expose switchTab globally for inline onclick handlers
+      window.switchTab = switchTab;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initAccessibilityAndSidebar();
+        initPembukaan();
+        initTujuanModal();
+        initMateri();
+        initEksplorasiAndLKPD();
+        initVideoSection();
+        initInteraksi();
+        initQuiz();
+        initRekapAndGuru();
+        initReflection();
+
+        updateJourneyProgress();
+        updateSidebarStudentLabel();
+        renderAllRekapViews();
+        syncReflectionIdentity();
+        renderReflectionRecap();
+      });
+    })();
+  </script>
+</body>
+</html>
